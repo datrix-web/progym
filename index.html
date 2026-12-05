@@ -342,11 +342,11 @@ const BRANCHES = [
 ];
 const PLANS = [
   { id: 'm1', name: 'اشتراك شهري', months: 1, days: 30, price: 900, kind: 'time', desc: 'دخول حر + كل الحصص' },
-  { id: 'm3', name: 'اشتراك ٣ شهور', months: 3, days: 90, price: 2400, kind: 'time', desc: 'توفير ٢٧٠ ج.م' },
-  { id: 'm6', name: 'اشتراك ٦ شهور', months: 6, days: 180, price: 4200, kind: 'time', desc: 'توفير ١٢٠٠ ج.م' },
-  { id: 'm12', name: 'اشتراك سنة', months: 12, days: 365, price: 7200, kind: 'time', desc: 'توفير ٣٦٠٠ ج.م' },
-  { id: 'p8', name: 'باقة ٨ حصص', months: 0, days: 60, price: 700, kind: 'classes', credits: 8, desc: '٨ حصص صالحة ٦٠ يوم' },
-  { id: 'p12', name: 'باقة ١٢ حصة', months: 0, days: 90, price: 1000, kind: 'classes', credits: 12, desc: '١٢ حصة صالحة ٩٠ يوم' }
+  { id: 'm3', name: 'اشتراك 3 شهور', months: 3, days: 90, price: 2400, kind: 'time', desc: 'توفير 270 ج.م' },
+  { id: 'm6', name: 'اشتراك 6 شهور', months: 6, days: 180, price: 4200, kind: 'time', desc: 'توفير 1,200 ج.م' },
+  { id: 'm12', name: 'اشتراك سنة', months: 12, days: 365, price: 7200, kind: 'time', desc: 'توفير 3,600 ج.م' },
+  { id: 'p8', name: 'باقة 8 حصص', months: 0, days: 60, price: 700, kind: 'classes', credits: 8, desc: '8 حصص صالحة 60 يوم' },
+  { id: 'p12', name: 'باقة 12 حصة', months: 0, days: 90, price: 1000, kind: 'classes', credits: 12, desc: '12 حصة صالحة 90 يوم' }
 ];
 const TRAINERS = [
   { id: 't1', name: 'كابتن أحمد سامي', spec: 'حديد وكمال أجسام', branch: 'smouha', phone: '0100 447 2281' },
@@ -1202,7 +1202,7 @@ function vMemberFile(id) {
           <div class="kpi acc"><div class="k">باقي في الاشتراك</div><div class="v">${dl >= 0 ? num(dl) + ' يوم' : 'منتهي'}</div><div class="s">لحد ${fmtD(m.freeze ? m.freeze.to : m.end)}</div></div>
           <div class="kpi ${due > 0 ? 'warn' : ''}"><div class="k">متبقي عليه</div><div class="v">${money(due)}</div><div class="s">${esc(plan.name)}</div></div>
         </div>
-        <div class="kv"><span>نوع الاشتراك</span><b>${esc(plan.name)}${plan.kind === 'classes' ? ' · ' + num(m.credits || 0) + ' حصة' : ''}</b></div>
+        <div class="kv"><span>نوع الاشتراك</span><b>${esc(plan.name)}${plan.kind === 'classes' ? ' · فاضل ' + num(m.credits || 0) + ' حصة' : ''}</b></div>
         <div class="kv"><span>بداية الاشتراك</span><b>${fmtD(m.start)}</b></div>
         <div class="kv"><span>نهاية الاشتراك</span><b>${fmtD(m.end)}</b></div>
         ${m.freeze ? `<div class="kv"><span>إيقاف</span><b>${fmtD(m.freeze.from)} → ${fmtD(m.freeze.to)}</b></div>` : ''}
