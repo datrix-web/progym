@@ -296,7 +296,7 @@ tfoot td{font-weight:800;background:#f8fbfb;border-top:1.5px solid var(--line)}
    برو جيم — نظام إدارة صالة رياضية (ديمو Datrix)
    بيانات تجريبية محفوظة في المتصفح (localStorage) — بدون سيرفر
    ============================================================ */
-const LS_KEY = 'progym_db_v1';
+const LS_KEY = 'progym_db_v2';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -552,7 +552,12 @@ let DB = null;
 function load() {
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) { DB = JSON.parse(raw); rebase(); return DB; }
+    if (raw) {
+      DB = JSON.parse(raw);
+      // إعدادات ثابتة بتتحدث مع كل نسخة من الموقع
+      DB.branches = BRANCHES; DB.plans = PLANS; DB.trainers = TRAINERS; DB.classes = CLASSES; DB.users = USERS;
+      rebase(); return DB;
+    }
   } catch (e) { console.warn('read failed', e); }
   DB = seed(); save();
   return DB;
@@ -576,7 +581,8 @@ function rebase() {
 function resetAll() { DB = seed(); save(); toast('تمت إعادة تعيين البيانات التجريبية', 'ok'); }
 
 /* ---------------- أدوات مساعدة ---------------- */
-const branchOf = id => DB.branches.find(b => b.id === id) || { name: 'كل الفروع', short: 'الكل' };
+const branchOf = id => DB.branches.find(b => b.id === id) || { name: 'كل الفروع', short: 'الكل', cap: 40 };
+const branchCap = id => (branchOf(id).cap || 40);
 const planOf = id => DB.plans.find(p => p.id === id) || DB.plans[0];
 const trainerOf = id => DB.trainers.find(t => t.id === id) || { name: '—' };
 const memberOf = id => DB.members.find(m => m.id === id);
@@ -601,7 +607,8 @@ function inGym(branch) {
     .filter(c => { const d = nowM - t2m(c.time); return d >= 0 && d <= 150; }).length;
 }
 function gymMood(n, cap) {
-  const p = cap ? n / cap : 0;
+  cap = cap || 40;
+  const p = n / cap;
   if (p < .35) return { label: 'هادي', cls: 'g', tip: 'وقت مثالي للتمرين — المكان فاضي' };
   if (p < .7) return { label: 'متوسط', cls: 'a', tip: 'الزحمة معقولة، في أجهزة فاضية' };
   return { label: 'زحمة', cls: 'r', tip: 'الوقت ده بيبقى مزحوم — جرب بعد ساعتين' };
@@ -864,14 +871,14 @@ function memberHome() {
         <div class="between">
           <div><div class="b" style="font-size:15px">👥 الناس في الجيم دلوقتي</div>
             <div class="tiny mut">${esc(branchOf(m.branch).name)} · بيتحدث لحظيًا</div></div>
-          <span class="badge ${gymMood(inGym(m.branch), branchOf(m.branch).cap).cls}">${gymMood(inGym(m.branch), branchOf(m.branch).cap).label}</span>
+          <span class="badge ${gymMood(inGym(m.branch), branchCap(m.branch)).cls}">${gymMood(inGym(m.branch), branchCap(m.branch)).label}</span>
         </div>
         <div class="row" style="align-items:flex-end;gap:8px;margin-top:6px">
           <div style="font-size:38px;font-weight:800;line-height:1;color:var(--p)">${num(inGym(m.branch))}</div>
-          <div class="mut" style="padding-bottom:5px">عضو داخل الصالة الآن من أصل ${branchOf(m.branch).cap}</div>
+          <div class="mut" style="padding-bottom:5px">عضو داخل الصالة الآن من أصل ${branchCap(m.branch)}</div>
         </div>
-        <div class="bar"><i style="width:${pct(inGym(m.branch), branchOf(m.branch).cap)}%"></i></div>
-        <div class="tiny mut" style="margin-top:6px">${gymMood(inGym(m.branch), branchOf(m.branch).cap).tip}</div>
+        <div class="bar"><i style="width:${pct(inGym(m.branch), branchCap(m.branch))}%"></i></div>
+        <div class="tiny mut" style="margin-top:6px">${gymMood(inGym(m.branch), branchCap(m.branch)).tip}</div>
         <div class="pill-list"><span>دخول حر ليك النهاردة</span><span>آخر تحديث ${fmtT(nowTime())}</span></div>
       </div>
 
@@ -1495,10 +1502,10 @@ function vCheckin() {
         <div id="chkResult"></div>
       </div>
       <div class="kpis">
-        <div class="kpi acc"><div class="k">داخل الجيم الآن</div><div class="v">${num(inGym(br))}</div><div class="s">من سعة ${branchOf(br === 'all' ? 'smouha' : br).cap} مكان</div></div>
+        <div class="kpi acc"><div class="k">داخل الجيم الآن</div><div class="v">${num(inGym(br))}</div><div class="s">من سعة ${branchCap(br === 'all' ? 'smouha' : br)} مكان</div></div>
         <div class="kpi"><div class="k">حضور اليوم</div><div class="v">${num(checks.length)}</div><div class="s">${num(act.length)} عضو نشط</div></div>
         <div class="kpi"><div class="k">متوقع لسه</div><div class="v">${num(notIn.length)}</div><div class="s">عضو مسجلش</div></div>
-        <div class="kpi"><div class="k">معدل الزحمة</div><div class="v">${gymMood(inGym(br), branchOf(br === 'all' ? 'smouha' : br).cap).label}</div><div class="s">${pct(inGym(br), branchOf(br === 'all' ? 'smouha' : br).cap)}% من السعة</div></div>
+        <div class="kpi"><div class="k">معدل الزحمة</div><div class="v">${gymMood(inGym(br), branchCap(br === 'all' ? 'smouha' : br)).label}</div><div class="s">${pct(inGym(br), branchCap(br === 'all' ? 'smouha' : br))}% من السعة</div></div>
       </div>
       <div class="card">
         <div class="hd"><h3><span class="ic">✅</span>اللي حضروا النهاردة</h3><span class="badge g">${checks.length}</span></div>
