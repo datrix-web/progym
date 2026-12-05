@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f22">
+<title>برو جيم | نظام إدارة الصالات الرياضية — Datrix</title>
+<meta name="description" content="نظام إدارة صالة رياضية: اشتراكات، حجز حصص، حضور، مدفوعات، تقارير — ديمو من Datrix">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --p:#0f766e;--p2:#14b8a6;--pd:#115e59;--pl:#ccfbf1;
+  --bg:#f1f5f6;--card:#fff;--ink:#0b1620;--mut:#64748b;--line:#e2e9ed;
+  --red:#dc2626;--amber:#d97706;--green:#15803d;--blue:#2563eb;--dark:#0a1e21;
+  --r:16px;--sh:0 1px 2px rgba(9,30,33,.06),0 6px 18px rgba(9,30,33,.05);
+  --max:1180px;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Tajawal',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));font-size:15px}
+a{color:var(--p);text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 14px}
+.mut{color:var(--mut);font-size:13px}
+.tiny{font-size:12px}
+.b{font-weight:800}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:8px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrapf{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.hide{display:none!important}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.nowrap{white-space:nowrap}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- demo bar ---------- */
+.demobar{background:var(--dark);color:#cdeee8;font-size:12.5px;padding:7px 12px;display:flex;align-items:center;gap:8px;
+  position:sticky;top:0;z-index:60;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.07)}
+.demobar b{color:#fff;letter-spacing:.3px}
+.demobar .db-actions{margin-inline-start:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.demobar button,.demobar a{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:500}
+.demobar button:hover,.demobar a:hover{background:var(--p)}
+.demobar .role-pick{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;border:0;max-width:150px}
+
+/* ---------- top bar ---------- */
+.topbar{background:linear-gradient(160deg,#0a1e21,#0f2e31 55%,#0f4b46);color:#fff;padding:14px 0 18px;
+  border-radius:0 0 22px 22px;box-shadow:0 8px 22px rgba(10,30,33,.16)}
+.topbar .wrap{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,#14b8a6,#0f766e);
+  display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;box-shadow:0 4px 12px rgba(20,184,166,.35);flex:none}
+.brandname{font-weight:800;font-size:17px;line-height:1.2}
+.brandsub{font-size:11.5px;opacity:.8;line-height:1.3}
+.topbar .who{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;
+  font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.22);flex:none}
+.chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);
+  color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500}
+.chip.dark{background:#eef4f5;border-color:var(--line);color:var(--ink)}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px;box-shadow:var(--sh)}
+.card.flat{box-shadow:none}
+.card h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.card h3 .ic{font-size:16px}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-title{font-size:15px;font-weight:800;margin:20px 4px 2px;display:flex;align-items:center;gap:7px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(155deg,#0a1e21,#0f766e 72%,#0d5f59);color:#fff;padding:26px 16px 30px;text-align:center;
+  border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -90px auto;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(20,184,166,.45),transparent 68%)}
+.hero .mark{width:64px;height:64px;margin:0 auto 8px;border-radius:20px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:30px}
+.hero h1{font-size:26px;font-weight:800;letter-spacing:-.3px}
+.hero p{opacity:.92;font-size:14px;margin-top:4px}
+.hero .brs{margin-top:10px;font-size:12.5px;opacity:.85}
+.hero .pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.hero .pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:12px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--p);color:#fff;border-radius:12px;
+  padding:11px 18px;font-weight:700;font-size:14.5px;border:1px solid transparent;transition:.15s;line-height:1.2}
+.btn:hover{background:var(--pd)}
+.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--p);border-color:#cfe0e0}
+.btn.ghost:hover{background:#f0fbf9}
+.btn.dark{background:var(--dark)}
+.btn.amber{background:#b45309}
+.btn.red{background:#b91c1c}
+.btn.green{background:#15803d}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.xs{padding:5px 9px;font-size:12px;border-radius:9px}
+.btn[disabled],.btn.dis{background:#dbe4e6;color:#8298a0;cursor:not-allowed;border-color:transparent}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{flex:1 1 auto}
+
+/* ---------- stats ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi .k{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.kpi .v{font-size:21px;font-weight:800;margin-top:3px;letter-spacing:-.4px}
+.kpi .s{font-size:11.5px;color:var(--mut);margin-top:2px}
+.kpi.acc{background:linear-gradient(150deg,#0f766e,#0d5f59);border-color:transparent;color:#fff}
+.kpi.acc .k,.kpi.acc .s{color:#c9f2ec}
+.kpi.acc .v{color:#fff}
+.kpi.acc:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.09);
+  top:-40px;inset-inline-start:-25px}
+.kpi.warn{border-color:#fcd9a4;background:#fffdf6}
+
+/* ---------- lists ---------- */
+.lrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef3f4}
+.lrow:last-child{border-bottom:0;padding-bottom:2px}
+.lrow .ic{width:34px;height:34px;border-radius:10px;background:#eff7f7;display:grid;place-items:center;font-size:15px;flex:none}
+.lrow .t{font-weight:700;font-size:14px;line-height:1.35}
+.lrow .s{font-size:12px;color:var(--mut);line-height:1.35}
+.lrow .end{margin-inline-start:auto;text-align:end;flex:none}
+.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:13.5px}
+.empty .e{font-size:26px;display:block;margin-bottom:4px;opacity:.7}
+
+/* ---------- badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.5}
+.badge.g{background:#e7f7ec;color:#15803d}
+.badge.a{background:#fef3e2;color:#b45309}
+.badge.r{background:#fdeaea;color:#b91c1c}
+.badge.b{background:#e8effd;color:#1d4ed8}
+.badge.n{background:#eef2f4;color:#526a72}
+.badge.d{background:#0a1e21;color:#fff}
+
+/* ---------- forms ---------- */
+.field{display:block;margin-top:10px}
+.field > span{display:block;font-size:12.5px;font-weight:700;color:#405259;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 12px;font-size:15px;outline:none;transition:.15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(20,184,166,.14)}
+.field input::placeholder{color:#9fb1b7}
+.field input[readonly]{background:#f6f9fa;color:#5c7178}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:#e9eff0;border-radius:12px;padding:3px;gap:3px;overflow:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:700;color:#55707a;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--p);box-shadow:0 1px 4px rgba(9,30,33,.12)}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -4px 0;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+th{text-align:start;font-size:11.5px;color:var(--mut);font-weight:700;padding:8px 7px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:9px 7px;border-bottom:1px solid #eef3f4;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;background:#f8fbfb;border-top:1.5px solid var(--line)}
+
+/* ---------- progress ---------- */
+.bar{height:7px;border-radius:99px;background:#e6eef0;overflow:hidden;margin-top:6px}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.bar.warn > i{background:linear-gradient(90deg,#f59e0b,#d97706)}
+.bar.full > i{background:linear-gradient(90deg,#ef4444,#b91c1c)}
+
+/* ---------- schedule ---------- */
+.daynav{display:flex;gap:6px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}
+.daynav::-webkit-scrollbar{display:none}
+.daynav button{flex:0 0 auto;min-width:58px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 8px;
+  text-align:center;font-size:12px;color:#4b6169;font-weight:700}
+.daynav button .d{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.daynav button.on{background:var(--dark);border-color:var(--dark);color:#cdeee8}
+.daynav button.on .d{color:#fff}
+.cls{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;margin-top:10px;box-shadow:var(--sh)}
+.cls .time{font-weight:800;font-size:13px;color:var(--p);background:#eff9f7;border-radius:8px;padding:3px 8px;flex:none}
+.cls .nm{font-weight:800;font-size:14.5px;line-height:1.3}
+.cls .meta{font-size:12px;color:var(--mut);margin-top:1px}
+.cls.full{background:#fffafa;border-color:#f3d6d6}
+.cls .foot{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed #e6eef0}
+
+/* ---------- modal / sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,22,25,.55);
+  backdrop-filter:blur(2px);animation:fade .16s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(22px)}to{transform:translateY(0)}}
+.sheet .sh-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sheet .sh-hd h3{font-size:16.5px;font-weight:800}
+.sheet .x{width:32px;height:32px;border-radius:50%;background:#eef3f4;display:grid;place-items:center;font-size:16px;color:#5c7178}
+@media(min-width:640px){.sheet-wrap{align-items:center}.sheet{border-radius:20px;max-width:540px}}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:center;
+  z-index:200;pointer-events:none;padding:0 14px}
+#toast .t{background:#0a1e21;color:#fff;border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:.22s;max-width:420px}
+#toast .t.on{opacity:1;transform:translateY(0)}
+#toast .t.ok{background:#0f766e}
+#toast .t.err{background:#b91c1c}
+
+/* ---------- nav ---------- */
+.bottomnav{position:fixed;inset-inline:0;bottom:0;z-index:80;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#7d929a;font-weight:700;
+  padding:3px 6px;border-radius:10px;flex:1;min-width:0}
+.bottomnav a .i{font-size:18px;line-height:1.1;filter:grayscale(1) opacity(.65)}
+.bottomnav a.on{color:var(--p)}
+.bottomnav a.on .i{filter:none}
+.sidenav{display:none}
+
+/* ---------- receipt ---------- */
+.receipt{background:#fff;border:1.5px dashed #c9d8db;border-radius:14px;padding:16px;margin-top:10px}
+.receipt .rh{text-align:center;border-bottom:1.5px dashed #dbe6e8;padding-bottom:10px;margin-bottom:10px}
+.receipt .rh .n{font-weight:800;font-size:17px}
+.receipt .rrow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
+.receipt .rrow b{font-weight:700}
+.receipt .total{border-top:1.5px dashed #dbe6e8;margin-top:8px;padding-top:8px;font-size:15px;font-weight:800}
+.receipt .stamp{text-align:center;margin-top:10px;color:#0f766e;font-weight:800;border:1.5px solid #0f766e;border-radius:8px;
+  padding:5px;transform:rotate(-2deg);font-size:13px;letter-spacing:1px}
+
+/* ---------- misc ---------- */
+.note{background:#f0f9f8;border:1px solid #cfeae6;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#2f5d58;margin-top:10px}
+.note.amber{background:#fffaf0;border-color:#f6e0b5;color:#7c4a06}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:4px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.chart .col .bx{width:100%;background:linear-gradient(180deg,#14b8a6,#0f766e);border-radius:6px 6px 3px 3px;min-height:3px;transition:.2s}
+.chart .col .lb{font-size:10px;color:var(--mut);white-space:nowrap}
+.chart .col .vl{font-size:9.5px;color:#405259;font-weight:700}
+.hbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hbar .t{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px}
+.hbar .bar{margin-top:0}
+.pill-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill-list span{background:#f0f5f6;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11.5px;color:#405259}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef3f4;font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut)}
+.kv b{font-weight:700}
+.footer{text-align:center;color:#8ba0a7;font-size:12px;padding:26px 0 10px}
+.footer b{color:var(--p)}
+.login-card{max-width:440px;margin:0 auto}
+.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rolebtn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--sh);transition:.15s}
+.rolebtn:hover{border-color:var(--p2);transform:translateY(-1px)}
+.rolebtn .i{font-size:24px;display:block;margin-bottom:4px}
+.rolebtn .t{font-weight:800;font-size:14px}
+.rolebtn .s{font-size:11.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.deny{text-align:center;padding:40px 16px}
+.deny .i{font-size:40px;opacity:.5}
+@media(min-width:900px){
+  body{padding-bottom:24px;font-size:15px}
+  .bottomnav{display:none}
+  .app{display:grid;grid-template-columns:232px 1fr;gap:22px;max-width:var(--max);margin:0 auto;padding:16px 14px 0}
+  .sidenav{display:block;position:sticky;top:56px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:12px;box-shadow:var(--sh)}
+  .sidenav .nv{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:11px;color:#3c545c;font-weight:700;font-size:13.5px;margin-bottom:2px}
+  .sidenav .nv:hover{background:#f3f9f9}
+  .sidenav .nv.on{background:var(--dark);color:#fff}
+  .sidenav .nv .i{font-size:16px;width:20px;text-align:center}
+  .sidenav .grp{font-size:10.5px;color:#9aadb3;font-weight:700;padding:12px 11px 4px;letter-spacing:.4px}
+  .content{min-width:0}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .topbar{border-radius:0 0 24px 24px}
+  .topbar .wrap{max-width:var(--max)}
+  .wrap{max-width:var(--max)}
+  .grid2{grid-template-columns:1fr 1fr}
+  .cols2{display:grid;grid-template-columns:1.15fr .85fr;gap:0 16px;align-items:start}
+  .cls-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .rolegrid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){.hero{border-radius:0 0 26px 26px}}
+@media print{
+  .demobar,.topbar,.bottomnav,.sidenav,.no-print,#toast{display:none!important}
+  body{background:#fff;padding:0}
+  .sheet-wrap{position:static;background:none;display:block}
+  .sheet{box-shadow:none;border:0;max-width:100%;padding:0}
+  .receipt{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="demobar no-print">
+  <span>ديمو تفاعلي من <b>Datrix</b> — بيانات تجريبية</span>
+  <span class="db-actions">
+    <button onclick="App.go('#/')">الشاشة الرئيسية</button>
+    <button onclick="App.reset()">إعادة تعيين البيانات</button>
+  </span>
+</div>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ============================================================
+   برو جيم — نظام إدارة صالة رياضية (ديمو Datrix)
+   بيانات تجريبية محفوظة في المتصفح (localStorage) — بدون سيرفر
+   ============================================================ */
+const LS_KEY = 'progym_db_v1';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => (Math.round(Number(n) || 0)).toLocaleString('en-US') + ' ج.م';
+const num = n => (Number(n) || 0).toLocaleString('en-US');
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const DAYS_S = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const WEEK_ORDER = [6, 0, 1, 2, 3, 4, 5]; // السبت أول الأسبوع
+
+/* ---------------- تواريخ ---------------- */
+const pad = n => String(n).padStart(2, '0');
+function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parse(s) { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function todayISO() { return iso(new Date()); }
+function addDays(s, n) { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); }
+function addMonths(s, n) {
+  const d = parse(s), day = d.getDate();
+  d.setMonth(d.getMonth() + n);
+  if (d.getDate() < day) d.setDate(0);
+  return iso(d);
+}
+function diffDays(a, b) { return Math.round((parse(b) - parse(a)) / 86400000); }
+function fmtD(s) { const d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function fmtDS(s) { const d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+function wd(s) { return DAYS[parse(s).getDay()]; }
+function nowTime() { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fmtT(t) { if (!t) return ''; const p = t.split(':'); let h = +p[0]; const ap = h < 12 ? 'ص' : 'م'; h = h % 12 || 12; return h + ':' + p[1] + ' ' + ap; }
+function monthKey(s) { return String(s).slice(0, 7); }
+function monthName(mk) { const p = mk.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
+function nextOcc(day, from) { // أقرب تاريخ بذلك اليوم من التاريخ المعطى (شامل)
+  const d = parse(from), diff = (day - d.getDay() + 7) % 7;
+  return addDays(from, diff);
+}
+function startOfWeekSat(s) { const d = parse(s); return addDays(s, -((d.getDay() + 1) % 7)); }
+function rnd(seed) { let s = seed; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; }
+
+/* ---------------- بيانات ثابتة ---------------- */
+const BRANCHES = [
+  { id: 'smouha', name: 'فرع سموحة', short: 'سموحة', addr: '١٢ ش فوزي معاذ، سموحة، الإسكندرية', phone: '03 429 7718', open: 'يوميًا ٧ص – ١٢م' },
+  { id: 'agami', name: 'فرع العجمي', short: 'العجمي', addr: '٤٥ ش البيطاش الرئيسي، العجمي، الإسكندرية', phone: '03 583 2264', open: 'يوميًا ٧ص – ١٢م' }
+];
+const PLANS = [
+  { id: 'm1', name: 'اشتراك شهري', months: 1, days: 30, price: 900, kind: 'time', desc: 'دخول حر + كل الحصص' },
+  { id: 'm3', name: 'اشتراك ٣ شهور', months: 3, days: 90, price: 2400, kind: 'time', desc: 'توفير ٢٧٠ ج.م' },
+  { id: 'm6', name: 'اشتراك ٦ شهور', months: 6, days: 180, price: 4200, kind: 'time', desc: 'توفير ١٢٠٠ ج.م' },
+  { id: 'm12', name: 'اشتراك سنة', months: 12, days: 365, price: 7200, kind: 'time', desc: 'توفير ٣٦٠٠ ج.م' },
+  { id: 'p8', name: 'باقة ٨ حصص', months: 0, days: 60, price: 700, kind: 'classes', credits: 8, desc: '٨ حصص صالحة ٦٠ يوم' },
+  { id: 'p12', name: 'باقة ١٢ حصة', months: 0, days: 90, price: 1000, kind: 'classes', credits: 12, desc: '١٢ حصة صالحة ٩٠ يوم' }
+];
+const TRAINERS = [
+  { id: 't1', name: 'كابتن أحمد سامي', spec: 'حديد وكمال أجسام', branch: 'smouha', phone: '0100 447 2281' },
+  { id: 't2', name: 'كابتن مريم فؤاد', spec: 'بيلاتس ولياقة', branch: 'smouha', phone: '0111 902 5563' },
+  { id: 't3', name: 'كابتن يوسف الشريف', spec: 'كروس فيت وبوكس', branch: 'agami', phone: '0122 318 7740' },
+  { id: 't4', name: 'كابتن سارة عبد اللطيف', spec: 'زومبا وأيروبيك', branch: 'agami', phone: '0155 660 4912' }
+];
+const CLASSES = [
+  { id: 'c1', name: 'حديد وكمال أجسام', trainer: 't1', branch: 'smouha', day: 6, time: '18:00', dur: 90, cap: 16, level: 'مبتدئ' },
+  { id: 'c2', name: 'كروس فيت', trainer: 't3', branch: 'agami', day: 6, time: '19:30', dur: 60, cap: 14, level: 'متقدم' },
+  { id: 'c3', name: 'بيلاتس', trainer: 't2', branch: 'smouha', day: 0, time: '10:00', dur: 55, cap: 12, level: 'مبتدئ' },
+  { id: 'c4', name: 'زومبا', trainer: 't4', branch: 'agami', day: 0, time: '19:00', dur: 60, cap: 20, level: 'كل المستويات' },
+  { id: 'c5', name: 'حديد وكمال أجسام', trainer: 't1', branch: 'smouha', day: 1, time: '18:00', dur: 90, cap: 16, level: 'متوسط' },
+  { id: 'c6', name: 'بوكس', trainer: 't3', branch: 'agami', day: 1, time: '20:00', dur: 60, cap: 12, level: 'متقدم' },
+  { id: 'c7', name: 'بيلاتس', trainer: 't2', branch: 'smouha', day: 2, time: '10:00', dur: 55, cap: 12, level: 'متوسط' },
+  { id: 'c8', name: 'أيروبيك', trainer: 't4', branch: 'agami', day: 2, time: '18:30', dur: 45, cap: 18, level: 'مبتدئ' },
+  { id: 'c9', name: 'كروس فيت', trainer: 't3', branch: 'agami', day: 3, time: '19:00', dur: 60, cap: 14, level: 'متوسط' },
+  { id: 'c10', name: 'حديد وكمال أجسام', trainer: 't1', branch: 'smouha', day: 4, time: '18:00', dur: 90, cap: 16, level: 'متقدم' },
+  { id: 'c11', name: 'بيلاتس', trainer: 't2', branch: 'smouha', day: 4, time: '11:00', dur: 55, cap: 10, level: 'مبتدئ' },
+  { id: 'c12', name: 'زومبا', trainer: 't4', branch: 'agami', day: 5, time: '17:00', dur: 60, cap: 20, level: 'كل المستويات' }
+];
+const USERS = [
+  { id: 'u1', name: 'محمود رجب', role: 'manager', title: 'مدير الصالة', branch: 'all', phone: '0109 187 0978', initials: 'م ر' },
+  { id: 'u2', name: 'نهى سمير', role: 'reception', title: 'استقبال — سموحة', branch: 'smouha', phone: '0100 662 3315', initials: 'ن س' },
+  { id: 'u3', name: 'وليد رشاد', role: 'reception', title: 'استقبال — العجمي', branch: 'agami', phone: '0128 447 9006', initials: 'و ر' },
+  { id: 'u4', name: 'كابتن أحمد سامي', role: 'trainer', title: 'مدرب — سموحة', branch: 'smouha', trainer: 't1', initials: 'أ س' },
+  { id: 'u5', name: 'كابتن مريم فؤاد', role: 'trainer', title: 'مدربة — سموحة', branch: 'smouha', trainer: 't2', initials: 'م ف' },
+  { id: 'u6', name: 'كابتن يوسف الشريف', role: 'trainer', title: 'مدرب — العجمي', branch: 'agami', trainer: 't3', initials: 'ي ش' },
+  { id: 'u7', name: 'كابتن سارة عبد اللطيف', role: 'trainer', title: 'مدربة — العجمي', branch: 'agami', trainer: 't4', initials: 'س ع' }
+];
+const ROLE_LABEL = { manager: 'مدير', reception: 'استقبال', trainer: 'مدرب', member: 'عضو' };
+
+/* ---------------- بيانات تجريبية ---------------- */
+const FIRST_M = ['أحمد', 'محمود', 'مصطفى', 'كريم', 'يوسف', 'عمر', 'محمد', 'طارق', 'حسام', 'علي', 'عمرو', 'إسلام', 'بلال', 'شريف', 'مؤمن', 'زياد', 'هشام', 'سيف', 'أدهم', 'أنس', 'رضا', 'خالد', 'مروان', 'نادر'];
+const FIRST_F = ['مريم', 'نورهان', 'هبة الله', 'سارة', 'دينا', 'أمنية', 'رنا', 'إسراء', 'شيماء', 'منة الله', 'فاطمة الزهراء', 'مي', 'رضوى', 'آية الله', 'ياسمين', 'ندى', 'هاجر', 'سلمى'];
+const FAMILY = ['عبد الرحمن', 'إبراهيم', 'الدسوقي', 'عطية', 'النجار', 'السيد', 'رزق', 'سلامة', 'رمضان', 'القاضي', 'مرسي', 'حلمي', 'بسيوني', 'كمال', 'الشامي', 'البنا', 'الغزالي', 'منير', 'الشاذلي', 'فتحي', 'مجدي', 'منصور', 'عبد العال', 'حجازي', 'بدر', 'عبده', 'صلاح الدين', 'غانم', 'نبيل', 'سعد', 'شوقي', 'فوزي', 'زكي', 'الشرقاوي', 'الجندي', 'الفولي', 'البيلي', 'السقا'];
+const EXP_CATS = ['إيجار', 'كهرباء ومياه', 'مرتبات', 'صيانة أجهزة', 'نظافة', 'تسويق وإعلانات', 'مستلزمات'];
+
+function seed() {
+  const T = todayISO();
+  const R = rnd(20261205);
+  const pick = a => a[Math.floor(R() * a.length)];
+  const db = {
+    seededAt: T, branches: BRANCHES, plans: PLANS, trainers: TRAINERS, classes: CLASSES,
+    users: USERS, members: [], payments: [], checkins: [], bookings: [], expenses: [],
+    seq: { pay: 1041, mem: 1, chk: 1, bk: 1, exp: 1 }, session: null
+  };
+
+  // ---- الأعضاء ----
+  const TOTAL = 148;
+  const usedNames = new Set();
+  let mi = 0;
+  for (let idx = 0; idx < TOTAL; idx++) {
+    const female = R() < .46;
+    let name = '';
+    for (let g = 0; g < 40; g++) {
+      name = (female ? pick(FIRST_F) : pick(FIRST_M)) + ' ' + pick(FIRST_M) + ' ' + pick(FAMILY);
+      if (!usedNames.has(name)) break;
+    }
+    usedNames.add(name);
+    const branch = idx % 2 === 0 ? 'smouha' : 'agami';
+    const planRoll = R();
+    const plan = planRoll < .38 ? PLANS[0] : planRoll < .58 ? PLANS[1] : planRoll < .72 ? PLANS[2]
+      : planRoll < .80 ? PLANS[3] : planRoll < .92 ? PLANS[4] : PLANS[5];
+    const cycle = plan.months ? plan.months * 30 : plan.days;
+    // بداية الدورة الحالية
+    let cycleStart = addDays(T, -Math.floor(R() * (cycle - 1)));
+    let end = addDays(cycleStart, cycle);
+    let status = 'active';
+    const roll = R();
+    if (roll < .05) { // منتهي
+      status = 'expired';
+      end = addDays(T, -(2 + Math.floor(R() * 20)));
+      cycleStart = addDays(end, -cycle);
+    } else if (roll < .11) { // موقوف
+      status = 'frozen';
+      end = addDays(T, 6 + Math.floor(R() * 40));
+      cycleStart = addDays(end, -cycle);
+    } else if (roll < .20) { // ينتهي خلال أسبوع
+      end = addDays(T, 1 + Math.floor(R() * 6));
+      cycleStart = addDays(end, -cycle);
+    }
+    let phone = '';
+    for (let g = 0; g < 40; g++) {
+      phone = '01' + pick(['0', '1', '2', '5']) + String(Math.floor(R() * 9)) + ' ' +
+        String(100 + Math.floor(R() * 899)) + ' ' + String(1000 + Math.floor(R() * 8999));
+      if (!db.members.some(x => x.phone === phone.replace(/\s/g, ''))) break;
+    }
+    const m = {
+      id: 'M' + String(101 + mi++), name, female, phone: phone.replace(/\s/g, ''), phoneFmt: phone,
+      branch, planId: plan.id, start: cycleStart, end, price: plan.price,
+      credits: plan.kind === 'classes' ? Math.max(0, plan.credits - Math.floor(R() * 5)) : null,
+      status, freeze: null, join: addDays(cycleStart, -(Math.floor(R() * 300) + cycle)), notes: ''
+    };
+    if (status === 'frozen') m.freeze = { from: addDays(T, -(2 + Math.floor(R() * 6))), to: addDays(T, 5 + Math.floor(R() * 14)) };
+    // مدفوعات الدورة الحالية + الدورات السابقة
+    const fullPaid = R() > .14;
+    const amt = fullPaid ? plan.price : Math.round(plan.price * .5 / 50) * 50;
+    db.payments.push({
+      id: 'P' + db.seq.pay++, memberId: m.id, amount: amt, date: cycleStart,
+      kind: fullPaid ? 'اشتراك' : 'دفعة جزئية', method: pick(['كاش', 'كاش', 'فودافون كاش', 'انستاباي', 'فيزا']),
+      branch, by: branch === 'smouha' ? 'نهى سمير' : 'وليد رشاد', note: plan.name
+    });
+    for (let h = 1; h <= 3; h++) {
+      const d = addDays(cycleStart, -cycle * h);
+      if (diffDays(d, T) > 200) break;
+      db.payments.push({
+        id: 'P' + db.seq.pay++, memberId: m.id, amount: plan.price, date: d, kind: 'تجديد',
+        method: pick(['كاش', 'كاش', 'فودافون كاش', 'انستاباي', 'فيزا']),
+        branch, by: branch === 'smouha' ? 'نهى سمير' : 'وليد رشاد', note: plan.name
+      });
+    }
+    db.members.push(m);
+  }
+
+  // ---- حضور آخر ٣٠ يوم + اليوم ----
+  const active = db.members.filter(m => m.status !== 'expired');
+  for (let d = 30; d >= 1; d--) {
+    const date = addDays(T, -d);
+    const n = 6 + Math.floor(R() * 10);
+    for (let i = 0; i < n; i++) {
+      const m = pick(active);
+      if (db.checkins.some(c => c.memberId === m.id && c.date === date)) continue;
+      db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date, time: pad(7 + Math.floor(R() * 14)) + ':' + pad(Math.floor(R() * 60)), branch: m.branch, by: 'الاستقبال' });
+    }
+  }
+  const todayList = active.filter(m => m.branch === 'smouha').slice(0, 6).concat(active.filter(m => m.branch === 'agami').slice(0, 5));
+  todayList.forEach((m, i) => {
+    db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date: T, time: pad(7 + Math.floor(i * 1.1)) + ':' + pad((i * 13) % 60), branch: m.branch, by: 'الاستقبال' });
+  });
+
+  // ---- حجوزات الحصص ----
+  db.classes.forEach(c => {
+    const pool = db.members.filter(m => m.branch === c.branch && m.status !== 'expired');
+    // آخر ٣ مرات
+    for (let w = 3; w >= 1; w--) {
+      const date = addDays(nextOcc(c.day, T), -7 * w);
+      const count = Math.min(pool.length, Math.floor(c.cap * (0.55 + R() * 0.45)));
+      const used = new Set();
+      for (let i = 0; i < count; i++) {
+        let m = pick(pool); let guard = 0;
+        while (used.has(m.id) && guard++ < 30) m = pick(pool);
+        if (used.has(m.id)) continue;
+        used.add(m.id);
+        db.bookings.push({ id: 'B' + db.seq.bk++, classId: c.id, memberId: m.id, date, status: R() < .86 ? 'attended' : 'no_show', createdAt: addDays(date, -2) });
+      }
+    }
+    // الحصة القادمة
+    const nd = nextOcc(c.day, T);
+    const fill = c.id === 'c11' || c.id === 'c6' ? 1 : (0.5 + R() * 0.55);
+    const cnt = Math.min(pool.length, Math.round(c.cap * Math.min(fill, 1)));
+    const used = new Set();
+    for (let i = 0; i < cnt; i++) {
+      let m = pick(pool); let guard = 0;
+      while (used.has(m.id) && guard++ < 30) m = pick(pool);
+      if (used.has(m.id)) continue;
+      used.add(m.id);
+      db.bookings.push({ id: 'B' + db.seq.bk++, classId: c.id, memberId: m.id, date: nd, status: 'booked', createdAt: addDays(T, -1) });
+    }
+  });
+
+  // ---- مصروفات ٦ شهور ----
+  for (let k = 5; k >= 0; k--) {
+    const base = addMonths(T, -k);
+    const mk = monthKey(base);
+    const rows = [
+      ['إيجار', 12000, 'smouha', 'إيجار الصالة — سموحة'],
+      ['إيجار', 9000, 'agami', 'إيجار الصالة — العجمي'],
+      ['مرتبات', 12500, 'smouha', 'مرتبات فريق سموحة'],
+      ['مرتبات', 11000, 'agami', 'مرتبات فريق العجمي'],
+      ['كهرباء ومياه', 2600 + Math.floor(R() * 900), 'smouha', 'فواتير كهرباء ومياه'],
+      ['كهرباء ومياه', 2200 + Math.floor(R() * 800), 'agami', 'فواتير كهرباء ومياه'],
+      ['صيانة أجهزة', 600 + Math.floor(R() * 1400), k % 2 ? 'smouha' : 'agami', 'صيانة أجهزة ومعدات'],
+      ['نظافة', 1200, 'smouha', 'شركة نظافة'],
+      ['نظافة', 1000, 'agami', 'شركة نظافة'],
+      ['تسويق وإعلانات', 1800 + Math.floor(R() * 2200), 'all', 'إعلانات سوشيال ميديا']
+    ];
+    rows.forEach(r => {
+      const day = 1 + Math.floor(R() * 26);
+      const date = mk + '-' + pad(Math.min(day, 28));
+      if (diffDays(T, date) > 0) return;
+      db.expenses.push({ id: 'E' + db.seq.exp++, date, branch: r[2], cat: r[0], amount: r[1], note: r[3] });
+    });
+  }
+  // مصروفات الأيام الأخيرة
+  db.expenses.push({ id: 'E' + db.seq.exp++, date: T, branch: 'smouha', cat: 'مستلزمات', amount: 640, note: 'مكملات وأحزمة مقاومة' });
+  db.expenses.push({ id: 'E' + db.seq.exp++, date: addDays(T, -1), branch: 'agami', cat: 'صيانة أجهزة', amount: 1200, note: 'صيانة مشاية كهربائية' });
+  db.expenses.push({ id: 'E' + db.seq.exp++, date: addDays(T, -2), branch: 'smouha', cat: 'مستلزمات', amount: 380, note: 'أدوات نظافة وتعقيم' });
+
+  return db;
+}
+
+/* ---------------- التخزين ---------------- */
+let DB = null;
+function load() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) { DB = JSON.parse(raw); rebase(); return DB; }
+  } catch (e) { console.warn('read failed', e); }
+  DB = seed(); save();
+  return DB;
+}
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch (e) { toast('تعذر حفظ البيانات محليًا', 'err'); } }
+function rebase() {
+  if (!DB || !DB.seededAt) return;
+  const T = todayISO();
+  const delta = diffDays(DB.seededAt, T);
+  if (!delta) return;
+  const sh = s => s ? addDays(s, delta) : s;
+  DB.members.forEach(m => { m.start = sh(m.start); m.end = sh(m.end); m.join = sh(m.join); if (m.freeze) { m.freeze.from = sh(m.freeze.from); m.freeze.to = sh(m.freeze.to); } });
+  DB.payments.forEach(p => p.date = sh(p.date));
+  DB.checkins.forEach(c => c.date = sh(c.date));
+  DB.expenses.forEach(e => e.date = sh(e.date));
+  const cls = Object.fromEntries(DB.classes.map(c => [c.id, c]));
+  DB.bookings.forEach(b => { const d = sh(b.date); const c = cls[b.classId]; b.date = c ? nextOcc(c.day, d) : d; });
+  DB.seededAt = T;
+  save();
+}
+function resetAll() { DB = seed(); save(); toast('تمت إعادة تعيين البيانات التجريبية', 'ok'); }
+
+/* ---------------- أدوات مساعدة ---------------- */
+const branchOf = id => DB.branches.find(b => b.id === id) || { name: 'كل الفروع', short: 'الكل' };
+const planOf = id => DB.plans.find(p => p.id === id) || DB.plans[0];
+const trainerOf = id => DB.trainers.find(t => t.id === id) || { name: '—' };
+const memberOf = id => DB.members.find(m => m.id === id);
+const classOf = id => DB.classes.find(c => c.id === id);
+function daysLeft(m) {
+  if (!m) return 0;
+  const end = m.freeze ? m.freeze.to : m.end;
+  return diffDays(todayISO(), end);
+}
+function memberState(m) {
+  if (m.status === 'frozen') return { key: 'frozen', label: 'موقوف', cls: 'b' };
+  const dl = daysLeft(m);
+  if (dl < 0) return { key: 'expired', label: 'منتهي', cls: 'r' };
+  if (dl <= 7) return { key: 'soon', label: 'ينتهي قريبًا', cls: 'a' };
+  return { key: 'active', label: 'نشط', cls: 'g' };
+}
+const isActive = m => m.status === 'active' && daysLeft(m) >= 0;
+function memberPaid(m) { return DB.payments.filter(p => p.memberId === m.id).reduce((s, p) => s + p.amount, 0); }
+function memberDue(m) {
+  // المتبقي على العضو في اشتراكه الحالي
+  const lastStart = m.start;
+  const paidForCycle = DB.payments.filter(p => p.memberId === m.id && p.date >= addDays(lastStart, -3)).reduce((s, p) => s + p.amount, 0);
+  return Math.max(0, m.price - paidForCycle);
+}
+function bookingsFor(classId, date) { return DB.bookings.filter(b => b.classId === classId && b.date === date); }
+function todayClasses(branch) { const T = todayISO(), d = parse(T).getDay(); return DB.classes.filter(c => c.day === d && (!branch || c.branch === branch)); }
+function branchScope() {
+  const u = DB.session;
+  if (!u) return null;
+  if (u.role === 'manager') return App.branchFilter || 'all';
+  return u.branch;
+}
+function toast(msg, kind) {
+  const el = $('#toast'); if (!el) return;
+  el.innerHTML = '<div class="t ' + (kind || '') + '">' + esc(msg) + '</div>';
+  const t = el.firstChild;
+  requestAnimationFrame(() => t.classList.add('on'));
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { t.classList.remove('on'); setTimeout(() => el.innerHTML = '', 250); }, 2600);
+}
+/* ---------------- الهيكل العام ---------------- */
+const App = {
+  branchFilter: 'all',
+  go(h) { if (location.hash === h) render(); else location.hash = h; },
+  reset() {
+    if (!confirm('هترجع كل البيانات التجريبية زي ما كانت؟ أي تعديل عملته هيتشال.')) return;
+    resetAll(); location.hash = '#/'; render();
+  },
+  logout() { DB.session = null; save(); location.hash = '#/'; render(); },
+  branch(id) { this.branchFilter = this.branchFilter === id ? 'all' : id; render(); }
+};
+window.App = App;
+
+function openSheet(title, body, opts) {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="sheet-wrap" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet">
+      <div class="sh-hd"><h3>${title}</h3><button class="x" onclick="closeSheet()">✕</button></div>
+      <div class="sh-body">${body}</div>
+    </div></div>`;
+  document.body.style.overflow = 'hidden';
+  if (opts && opts.focus) { const f = $('#' + opts.focus); if (f) setTimeout(() => f.focus(), 80); }
+}
+function closeSheet() { $('#modalRoot').innerHTML = ''; document.body.style.overflow = ''; }
+
+function topbar(title, sub, user) {
+  const u = user || DB.session;
+  return `<div class="topbar no-print"><div class="wrap">
+    <div class="logo">D</div>
+    <div class="grow">
+      <div class="brandname">${esc(title)}</div>
+      <div class="brandsub">${esc(sub || '')}</div>
+    </div>
+    ${u ? `<div class="who">
+      <span class="chip">${esc(ROLE_LABEL[u.role] || '')}${u.role !== 'manager' && u.branch && u.branch !== 'all' ? ' · ' + branchOf(u.branch).short : ''}</span>
+      <div class="avatar">${esc(u.initials || u.name.slice(0, 2))}</div>
+    </div>` : ''}
+  </div></div>`;
+}
+function navFor(role) {
+  if (role === 'member') return [
+    { h: '#/m', i: '🏠', t: 'اشتراكي' },
+    { h: '#/m/book', i: '📅', t: 'احجز حصة' },
+    { h: '#/m/att', i: '✅', t: 'حضوري' },
+    { h: '#/m/pay', i: '💳', t: 'مدفوعاتي' }
+  ];
+  if (role === 'trainer') return [
+    { h: '#/t', i: '🏋️', t: 'حصصي' },
+    { h: '#/t/classes', i: '📋', t: 'جدولي' },
+    { h: '#/t/att', i: '👥', t: 'الحضور' }
+  ];
+  if (role === 'reception') return [
+    { h: '#/r', i: '🏠', t: 'الرئيسية' },
+    { h: '#/r/members', i: '👥', t: 'الأعضاء' },
+    { h: '#/r/checkin', i: '✅', t: 'تسجيل حضور' },
+    { h: '#/r/pay', i: '💳', t: 'المدفوعات' },
+    { h: '#/r/classes', i: '📅', t: 'الحصص' }
+  ];
+  return [
+    { h: '#/d', i: '📊', t: 'لوحة التحكم' },
+    { h: '#/d/members', i: '👥', t: 'الأعضاء' },
+    { h: '#/d/classes', i: '🏋️', t: 'الحصص والمدربين' },
+    { h: '#/d/reports', i: '📈', t: 'التقارير' },
+    { h: '#/d/expenses', i: '🧾', t: 'المصروفات' },
+    { h: '#/d/users', i: '🔐', t: 'المستخدمين والصلاحيات' }
+  ];
+}
+function shell(role, active, body) {
+  const nav = navFor(role);
+  const u = DB.session;
+  const bn = `<nav class="bottomnav no-print">${nav.map(n =>
+    `<a href="${n.h}" class="${active === n.h ? 'on' : ''}"><span class="i">${n.i}</span>${esc(n.t)}</a>`).join('')}</nav>`;
+  const sn = `<aside class="sidenav no-print">
+    <div class="row" style="padding:4px 8px 10px">
+      <div class="logo" style="width:32px;height:32px;border-radius:10px;font-size:15px">D</div>
+      <div><div style="font-weight:800;font-size:14px">برو جيم</div><div class="tiny mut">نظام إدارة الصالة</div></div>
+    </div>
+    ${nav.map(n => `<a class="nv ${active === n.h ? 'on' : ''}" href="${n.h}"><span class="i">${n.i}</span>${esc(n.t)}</a>`).join('')}
+    <div class="grp">الحساب</div>
+    <div class="nv" style="cursor:default"><span class="i">👤</span><span class="ell">${esc(u ? u.name : '')}</span></div>
+    <button class="nv" style="width:100%;text-align:start" onclick="App.logout()"><span class="i">↩</span>تسجيل الخروج</button>
+  </aside>`;
+  return `<div class="app">${sn}<main class="content">${body}</main></div>${bn}`;
+}
+
+/* ---------------- الشاشة الرئيسية ---------------- */
+function vHome() {
+  const T = todayISO();
+  const act = DB.members.filter(isActive).length;
+  const todayCls = todayClasses(null);
+  const demoMembers = [DB.members[0], DB.members[2], DB.members[1]];
+  return `<div class="hero">
+    <div class="mark">🏋️</div>
+    <h1>برو جيم</h1>
+    <p>إدارة الصالة من أول الاشتراك لحد آخر تقرير — في نظام واحد</p>
+    <div class="brs">فرعين في الإسكندرية: سموحة · العجمي · ${act} عضو نشط</div>
+    <div class="pills"><span>اشتراكات</span><span>حجز حصص</span><span>حضور</span><span>مدفوعات</span><span>تقارير</span></div>
+  </div>
+  <div class="wrap">
+    <div class="card" style="margin-top:-22px;position:relative">
+      <h3><span class="ic">🔑</span>دخول الديمو</h3>
+      <p class="mut" style="margin-top:4px">اختار واجهة تدخل بيها — كل واجهة شايفة اللي يخصها بس.</p>
+      <div class="rolegrid">
+        <button class="rolebtn" onclick="App.go('#/m/login')">
+          <span class="i">🙋</span><span class="t">عضو</span><span class="s">اشتراكي وحجزي ومدفوعاتي</span></button>
+        <button class="rolebtn" onclick="App.go('#/login/reception')">
+          <span class="i">🛎️</span><span class="t">استقبال</span><span class="s">تسجيل، تجديد، حضور، دفع</span></button>
+        <button class="rolebtn" onclick="App.go('#/login/trainer')">
+          <span class="i">🧑‍🏫</span><span class="t">مدرب</span><span class="s">حصصي وقوائم الحضور</span></button>
+        <button class="rolebtn" onclick="App.go('#/login/manager')">
+          <span class="i">📊</span><span class="t">الإدارة</span><span class="s">لوحة تحكم وتقارير وأرباح</span></button>
+      </div>
+      <div class="note">نسخة تجريبية للعرض — الدخول بدون كلمة سر، والبيانات بتتحفظ في متصفحك بس.</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="ic">📱</span>عندك اشتراك؟ ادخل برقم موبايلك</h3>
+      <div class="field"><span>رقم الموبايل</span><input id="memPhone" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+      <div class="btnrow"><button class="btn block" onclick="memberLogin()">دخول</button></div>
+      <div class="pill-list">${demoMembers.filter(Boolean).map(m => `<span style="cursor:pointer" onclick="quickLogin('${m.phone}')">${esc(m.name.split(' ')[0])} · ${esc(m.phone)}</span>`).join('')}</div>
+      <p class="tiny mut" style="margin-top:8px">أرقام تجريبية — دوس على أي اسم يدخلك على طول.</p>
+    </div>
+
+    <div class="card">
+      <div class="hd"><h3><span class="ic">🏷️</span>الاشتراكات والأسعار</h3><span class="badge n">٢ فرع</span></div>
+      ${DB.plans.map(p => `<div class="lrow">
+        <div class="ic">${p.kind === 'classes' ? '🎟️' : '📅'}</div>
+        <div class="grow"><div class="t">${esc(p.name)}</div><div class="s">${esc(p.desc)}</div></div>
+        <div class="end"><b>${money(p.price)}</b></div></div>`).join('')}
+    </div>
+
+    <div class="card">
+      <h3><span class="ic">📅</span>حصص النهاردة <span class="badge b">${wd(T)} ${fmtDS(T)}</span></h3>
+      ${todayCls.length ? todayCls.map(c => {
+        const b = bookingsFor(c.id, T).length;
+        return `<div class="lrow"><div class="ic">${b >= c.cap ? '🔴' : '🟢'}</div>
+          <div class="grow"><div class="t">${esc(c.name)} · ${fmtT(c.time)}</div>
+          <div class="s">${esc(trainerOf(c.trainer).name)} · ${esc(branchOf(c.branch).short)} · ${esc(c.level)}</div></div>
+          <div class="end"><b>${b}/${c.cap}</b><div class="tiny mut">${b >= c.cap ? 'مكتمل' : 'متاح'}</div></div></div>`;
+      }).join('') : '<div class="empty"><span class="e">🛌</span>مفيش حصص النهاردة — استرح!</div>'}
+    </div>
+
+    <div class="card">
+      <h3><span class="ic">📍</span>فروعنا</h3>
+      <div class="grid2" style="margin-top:8px">
+        ${DB.branches.map(b => `<div class="card flat" style="margin-top:0;background:#fafcfc">
+          <div class="b">${esc(b.name)}</div>
+          <div class="mut" style="margin-top:2px">${esc(b.addr)}</div>
+          <div class="tiny" style="color:var(--p);font-weight:700;margin-top:6px">${esc(b.open)} · ☎ ${esc(b.phone)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="footer">تطوير <b>Datrix</b> · داتركس للسيستمات والمواقع</div>
+  </div>`;
+}
+function quickLogin(phone) { const m = DB.members.find(x => x.phone === phone); if (m) startMember(m.id); }
+function memberLogin() {
+  const v = ($('#memPhone').value || '').replace(/\s|-/g, '');
+  if (!v) return toast('اكتب رقم الموبايل', 'err');
+  const m = DB.members.find(x => x.phone === v || x.phone.slice(-9) === v.slice(-9));
+  if (!m) return toast('الرقم مش مسجل عندنا — جرب رقم من الأرقام التجريبية', 'err');
+  startMember(m.id);
+}
+function startMember(id) {
+  DB.session = { role: 'member', memberId: id, name: memberOf(id).name, branch: memberOf(id).branch, initials: memberOf(id).name.slice(0, 2) };
+  save(); App.go('#/m');
+}
+
+/* ---------------- شاشة اختيار المستخدم ---------------- */
+function vRoleLogin(role) {
+  const list = DB.users.filter(u => u.role === role);
+  return `<div class="wrap" style="padding-top:16px">
+    <div class="card login-card">
+      <h3><span class="ic">🔑</span>دخول ${esc(ROLE_LABEL[role])}</h3>
+      <p class="mut" style="margin-top:4px">اختار الحساب اللي هتدخل بيه (ديمو — بدون كلمة سر).</p>
+      ${list.map(u => `<button class="lrow" style="width:100%;text-align:start;background:none" onclick="loginAs('${u.id}')">
+        <div class="ic">${u.role === 'trainer' ? '🧑‍🏫' : u.role === 'manager' ? '👔' : '🛎️'}</div>
+        <div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(u.title)}</div></div>
+        <div class="end"><span class="badge n">دخول ›</span></div></button>`).join('')}
+      <div class="btnrow"><a class="btn ghost block" href="#/">رجوع</a></div>
+    </div>
+  </div>`;
+}
+function loginAs(uid) {
+  const u = DB.users.find(x => x.id === uid);
+  if (!u) return;
+  DB.session = { role: u.role, userId: u.id, name: u.name, branch: u.branch, trainer: u.trainer, initials: u.initials };
+  save();
+  App.go(u.role === 'manager' ? '#/d' : u.role === 'reception' ? '#/r' : '#/t');
+}
+
+/* ---------------- واجهة العضو ---------------- */
+function memberHome() {
+  const s = DB.session, m = memberOf(s.memberId);
+  if (!m) { App.logout(); return ''; }
+  const st = memberState(m), dl = daysLeft(m), plan = planOf(m.planId);
+  const due = memberDue(m);
+  const totalDays = plan.days;
+  const used = Math.max(0, Math.min(totalDays, totalDays - dl));
+  const myBookings = DB.bookings.filter(b => b.memberId === m.id);
+  const upcoming = myBookings.filter(b => b.status === 'booked' && b.date >= todayISO())
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const checks = DB.checkins.filter(c => c.memberId === m.id);
+  const monthChecks = checks.filter(c => monthKey(c.date) === monthKey(todayISO())).length;
+  const todayCls = todayClasses(m.branch);
+  return shell('member', '#/m', `
+    ${topbar('برو جيم', branchOf(m.branch).name + ' · ' + esc(plan.name))}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="between">
+          <div><div class="b" style="font-size:18px">${esc(m.name)}</div>
+          <div class="mut">${esc(m.phoneFmt || m.phone)} · ${esc(branchOf(m.branch).short)}</div></div>
+          <span class="badge ${st.cls}">${st.label}</span>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi acc"><div class="k">باقي في اشتراكك</div><div class="v">${dl >= 0 ? num(dl) + ' يوم' : 'منتهي'}</div>
+            <div class="s">لحد ${fmtD(m.freeze ? m.freeze.to : m.end)}</div></div>
+          <div class="kpi"><div class="k">${plan.kind === 'classes' ? 'حصص متبقية' : 'نوع الاشتراك'}</div>
+            <div class="v">${plan.kind === 'classes' ? num(m.credits || 0) : esc(plan.name.replace('اشتراك ', ''))}</div>
+            <div class="s">${plan.kind === 'classes' ? 'من أصل ' + plan.credits + ' حصة' : money(plan.price)}</div></div>
+        </div>
+        <div class="bar ${dl <= 7 ? 'warn' : ''}"><i style="width:${pct(used, totalDays)}%"></i></div>
+        <div class="tiny mut" style="margin-top:5px">${dl >= 0 ? 'استخدمت ' + num(used) + ' من ' + num(totalDays) + ' يوم' : 'الاشتراك خلص — كلم الاستقبال للتجديد'}</div>
+        ${m.status === 'frozen' ? `<div class="note amber">⏸️ اشتراكك موقوف لحد ${fmtD(m.freeze.to)} — الأيام بتتحفظ وترجع بعد الإيقاف.</div>` : ''}
+        ${due > 0 ? `<div class="note amber">💵 فاضل عليك <b>${money(due)}</b> من قيمة الاشتراك — تقدر تسددها في الاستقبال.</div>` : ''}
+        <div class="btnrow">
+          <a class="btn" href="#/m/book">احجز حصة</a>
+          <a class="btn ghost" href="#/m/pay">مدفوعاتي</a>
+        </div>
+      </div>
+
+      <div class="sec-title">📌 الحصص القادمة</div>
+      <div class="card" style="margin-top:6px">
+        ${upcoming.length ? upcoming.slice(0, 4).map(b => {
+          const c = classOf(b.classId);
+          return `<div class="lrow"><div class="ic">📅</div>
+            <div class="grow"><div class="t">${esc(c.name)}</div>
+            <div class="s">${wd(b.date)} ${fmtDS(b.date)} · ${fmtT(c.time)} · ${esc(trainerOf(c.trainer).name)}</div></div>
+            <div class="end"><button class="btn xs ghost" onclick="cancelBooking('${b.id}')">إلغاء</button></div></div>`;
+        }).join('') : '<div class="empty"><span class="e">📅</span>مفيش حصص محجوزة — احجز من جدول الأسبوع</div>'}
+      </div>
+
+      <div class="sec-title">🏋️ حصص النهاردة في ${esc(branchOf(m.branch).short)}</div>
+      <div class="card" style="margin-top:6px">
+        ${todayCls.length ? todayCls.map(c => {
+          const bk = bookingsFor(c.id, todayISO());
+          const mine = bk.some(b => b.memberId === m.id);
+          const full = bk.length >= c.cap;
+          return `<div class="lrow"><div class="ic">${mine ? '✅' : full ? '🔴' : '🟢'}</div>
+            <div class="grow"><div class="t">${esc(c.name)} · ${fmtT(c.time)}</div>
+            <div class="s">${esc(trainerOf(c.trainer).name)} · ${esc(c.level)}</div></div>
+            <div class="end">${mine ? '<span class="badge g">محجوز</span>' : full ? '<span class="badge r">مكتمل</span>' : `<button class="btn xs" onclick="bookClass('${c.id}')">احجز</button>`}</div></div>`;
+        }).join('') : '<div class="empty"><span class="e">🛌</span>مفيش حصص النهاردة في فرعك</div>'}
+      </div>
+
+      <div class="sec-title">📊 نشاطي</div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">حضور الشهر ده</div><div class="v">${num(monthChecks)}</div><div class="s">مرة</div></div>
+        <div class="kpi"><div class="k">إجمالي حضوري</div><div class="v">${num(checks.length)}</div><div class="s">من ${fmtDS(m.join)}</div></div>
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+function memberBook() {
+  const s = DB.session, m = memberOf(s.memberId);
+  const plan = planOf(m.planId);
+  const sel = App.mDay == null ? new Date().getDay() : App.mDay;
+  const cls = DB.classes.filter(c => c.day === sel && c.branch === m.branch)
+    .sort((a, b) => a.time.localeCompare(b.time));
+  const date = nextOcc(sel, todayISO());
+  const canBook = isActive(m) && (plan.kind !== 'classes' || (m.credits || 0) > 0);
+  return shell('member', '#/m/book', `
+    ${topbar('احجز حصة', 'جدول الأسبوع — ' + branchOf(m.branch).name)}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="between"><h3><span class="ic">📅</span>جدول الأسبوع</h3>
+          <span class="badge ${canBook ? 'g' : 'a'}">${plan.kind === 'classes' ? 'رصيدك ' + num(m.credits || 0) + ' حصة' : isActive(m) ? 'اشتراك نشط' : 'اشتراك منتهي'}</span></div>
+        <div class="daynav mt8">${WEEK_ORDER.map(d => {
+          const dt = nextOcc(d, todayISO());
+          return `<button class="${sel === d ? 'on' : ''}" onclick="App.mDay=${d};render()">
+            <span class="d">${fmtDS(dt).split(' ')[0]}</span>${DAYS_S[d]}</button>`;
+        }).join('')}</div>
+        <div class="tiny mut" style="margin-top:8px">${wd(date)} ${fmtD(date)} — ${cls.length} حصة</div>
+      </div>
+      <div class="${cls.length > 1 ? 'cls-grid' : ''}">
+      ${cls.length ? cls.map(c => {
+        const bk = bookingsFor(c.id, date);
+        const mine = bk.find(b => b.memberId === m.id);
+        const full = bk.length >= c.cap;
+        const seats = Math.max(0, c.cap - bk.length);
+        return `<div class="cls ${full && !mine ? 'full' : ''}">
+          <div class="between"><div class="nm">${esc(c.name)}</div><span class="time">${fmtT(c.time)}</span></div>
+          <div class="meta">${esc(trainerOf(c.trainer).name)} · ${esc(c.level)} · ${c.dur} دقيقة</div>
+          <div class="bar ${full ? 'full' : seats <= 3 ? 'warn' : ''}"><i style="width:${pct(bk.length, c.cap)}%"></i></div>
+          <div class="foot">
+            <span class="tiny mut">${bk.length}/${c.cap} · ${full ? 'مكتمل' : 'فاضل ' + seats + ' مكان'}</span>
+            <span class="grow"></span>
+            ${mine ? `<button class="btn xs ghost" onclick="cancelBooking('${mine.id}')">إلغاء الحجز</button>`
+            : full ? '<button class="btn xs dis" disabled>مكتمل</button>'
+              : canBook ? `<button class="btn xs" onclick="bookClass('${c.id}','${date}')">احجز</button>`
+                : '<button class="btn xs dis" disabled>غير متاح</button>'}
+          </div></div>`;
+      }).join('') : '<div class="card"><div class="empty"><span class="e">📭</span>مفيش حصص في اليوم ده</div></div>'}
+      </div>
+      <div class="note">الحجز بيتخصم من رصيد الحصص لو اشتراكك باقة حصص. الإلغاء متاح قبل الحصة.</div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function bookClass(classId, date) {
+  const m = memberOf(DB.session.memberId), c = classOf(classId);
+  const plan = planOf(m.planId);
+  if (!isActive(m)) return toast('اشتراكك غير نشط — جدد الأول', 'err');
+  const d = date || nextOcc(c.day, todayISO());
+  const bk = bookingsFor(classId, d);
+  if (bk.some(b => b.memberId === m.id)) return toast('إنت محجوز الحصة دي بالفعل');
+  if (bk.length >= c.cap) return toast('الحصة اكتملت — جرب حصة تانية', 'err');
+  if (plan.kind === 'classes' && (m.credits || 0) <= 0) return toast('مفيش رصيد حصص — جدد الباقة', 'err');
+  DB.bookings.push({ id: 'B' + DB.seq.bk++, classId, memberId: m.id, date: d, status: 'booked', createdAt: todayISO() });
+  if (plan.kind === 'classes') m.credits = Math.max(0, (m.credits || 0) - 1);
+  save(); toast('تم الحجز ✅ ' + wd(d) + ' ' + fmtDS(d), 'ok'); render();
+}
+function cancelBooking(id) {
+  const b = DB.bookings.find(x => x.id === id);
+  if (!b) return;
+  const m = memberOf(b.memberId), plan = planOf(m.planId);
+  DB.bookings = DB.bookings.filter(x => x.id !== id);
+  if (plan.kind === 'classes' && b.date >= todayISO()) m.credits = (m.credits || 0) + 1;
+  save(); toast('تم إلغاء الحجز'); render();
+}
+
+function memberAtt() {
+  const m = memberOf(DB.session.memberId);
+  const rows = DB.checkins.filter(c => c.memberId === m.id).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  const byMonth = {};
+  rows.forEach(r => { byMonth[monthKey(r.date)] = (byMonth[monthKey(r.date)] || 0) + 1; });
+  const cls = DB.bookings.filter(b => b.memberId === m.id && b.status !== 'booked').sort((a, b) => b.date.localeCompare(a.date));
+  return shell('member', '#/m/att', `
+    ${topbar('سجل حضوري', esc(m.name))}
+    <div class="wrap">
+      <div class="kpis" style="margin-top:-10px">
+        <div class="kpi acc"><div class="k">حضور الشهر</div><div class="v">${num(byMonth[monthKey(todayISO())] || 0)}</div><div class="s">مرة</div></div>
+        <div class="kpi"><div class="k">إجمالي الحضور</div><div class="v">${num(rows.length)}</div><div class="s">من ${fmtDS(m.join)}</div></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">✅</span>زيارات الصالة</h3>
+        ${rows.length ? rows.slice(0, 20).map(r => `<div class="lrow"><div class="ic">✅</div>
+          <div class="grow"><div class="t">${wd(r.date)} ${fmtDS(r.date)}</div><div class="s">${fmtT(r.time)} · ${esc(branchOf(r.branch).short)}</div></div>
+          <div class="end"><span class="badge g">حضر</span></div></div>`).join('') : '<div class="empty"><span class="e">👋</span>لسه مسجلتش حضور</div>'}
+      </div>
+      <div class="card">
+        <h3><span class="ic">🏋️</span>حصصي السابقة</h3>
+        ${cls.length ? cls.slice(0, 12).map(b => `<div class="lrow"><div class="ic">${b.status === 'attended' ? '✅' : '⚠️'}</div>
+          <div class="grow"><div class="t">${esc(classOf(b.classId).name)}</div><div class="s">${wd(b.date)} ${fmtDS(b.date)} · ${fmtT(classOf(b.classId).time)}</div></div>
+          <div class="end"><span class="badge ${b.status === 'attended' ? 'g' : 'a'}">${b.status === 'attended' ? 'حضر' : 'لم يحضر'}</span></div></div>`).join('') : '<div class="empty"><span class="e">📭</span>مفيش حصص سابقة</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+function memberPay() {
+  const m = memberOf(DB.session.memberId);
+  const rows = DB.payments.filter(p => p.memberId === m.id).sort((a, b) => b.date.localeCompare(a.date));
+  const total = rows.reduce((s, p) => s + p.amount, 0);
+  const due = memberDue(m);
+  return shell('member', '#/m/pay', `
+    ${topbar('مدفوعاتي', esc(m.name))}
+    <div class="wrap">
+      <div class="kpis" style="margin-top:-10px">
+        <div class="kpi acc"><div class="k">إجمالي المدفوع</div><div class="v">${money(total)}</div><div class="s">${rows.length} دفعة</div></div>
+        <div class="kpi ${due > 0 ? 'warn' : ''}"><div class="k">المتبقي عليك</div><div class="v">${money(due)}</div><div class="s">${due > 0 ? 'سدد في الاستقبال' : 'مسدد بالكامل ✅'}</div></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">💳</span>سجل المدفوعات</h3>
+        ${rows.length ? rows.map(p => `<div class="lrow"><div class="ic">${p.method === 'كاش' ? '💵' : '📲'}</div>
+          <div class="grow"><div class="t">${esc(p.kind)} · ${money(p.amount)}</div>
+          <div class="s">${fmtD(p.date)} · ${esc(p.method)} · إيصال ${esc(p.id)}</div></div>
+          <div class="end"><span class="badge ${p.amount >= m.price ? 'g' : 'a'}">${p.amount >= m.price ? 'كامل' : 'جزئي'}</span></div></div>`).join('')
+      : '<div class="empty"><span class="e">🧾</span>مفيش مدفوعات مسجلة</div>'}
+      </div>
+      <div class="note">لو في فرق في حسابك كلم الاستقبال وهما هيعدلوه.</div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+/* ---------------- الاستقبال ---------------- */
+function scopeMembers() {
+  const u = DB.session;
+  const br = u.role === 'manager' ? App.branchFilter : u.branch;
+  return DB.members.filter(m => br === 'all' || m.branch === br);
+}
+function branchSwitch() {
+  if (DB.session.role !== 'manager') return '';
+  return `<div class="seg" style="margin-top:10px">
+    ${[['all', 'كل الفروع'], ...DB.branches.map(b => [b.id, b.short])].map(([id, t]) =>
+    `<button class="${App.branchFilter === id ? 'on' : ''}" onclick="App.branch(id)">${esc(t)}</button>`).join('')}
+  </div>`;
+}
+function vReception() {
+  const T = todayISO(), u = DB.session, br = u.branch;
+  const mem = scopeMembers();
+  const act = mem.filter(isActive);
+  const checks = DB.checkins.filter(c => c.date === T && (br === 'all' || c.branch === br));
+  const expiring = mem.filter(m => m.status === 'active' && daysLeft(m) >= 0 && daysLeft(m) <= 7).sort((a, b) => daysLeft(a) - daysLeft(b));
+  const dueList = mem.filter(m => memberDue(m) > 0 && m.status !== 'expired');
+  const cls = todayClasses(br);
+  const todayPay = DB.payments.filter(p => p.date === T && (br === 'all' || p.branch === br));
+  return shell('reception', '#/r', `
+    ${topbar('استقبال ' + branchOf(br).short, 'شيفت اليوم · ' + wd(T) + ' ' + fmtD(T))}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="between"><div><div class="b" style="font-size:17px">أهلاً ${esc(u.name)}</div>
+          <div class="mut">${esc(branchOf(br).name)} · ${esc(branchOf(br).phone)}</div></div>
+          <span class="badge g">الشيفت مفتوح</span></div>
+        <div class="btnrow">
+          <button class="btn" onclick="openNewMember()">➕ عضو جديد</button>
+          <button class="btn ghost" onclick="App.go('#/r/checkin')">✅ تسجيل حضور</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi acc"><div class="k">حضور اليوم</div><div class="v">${num(checks.length)}</div><div class="s">${num(act.length)} عضو نشط</div></div>
+        <div class="kpi ${expiring.length ? 'warn' : ''}"><div class="k">تنتهي هذا الأسبوع</div><div class="v">${num(expiring.length)}</div><div class="s">محتاجين متابعة</div></div>
+        <div class="kpi"><div class="k">تحصيل اليوم</div><div class="v">${money(todayPay.reduce((s, p) => s + p.amount, 0))}</div><div class="s">${todayPay.length} عملية</div></div>
+        <div class="kpi"><div class="k">مستحقات معلقة</div><div class="v">${money(dueList.reduce((s, m) => s + memberDue(m), 0))}</div><div class="s">${dueList.length} عضو</div></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🔍</span>دور على عضو</h3>
+        <div class="field"><input id="quickSearch" placeholder="اكتب اسم أو رقم موبايل…" oninput="quickSearch(this.value)"></div>
+        <div id="quickResults"></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">⏰</span>اشتراكات تنتهي قريبًا</h3><a class="tiny" href="#/r/members" style="font-weight:700">كل الأعضاء ›</a></div>
+        ${expiring.length ? expiring.slice(0, 6).map(m => `<div class="lrow">
+          <div class="ic">${daysLeft(m) <= 2 ? '🔴' : '🟡'}</div>
+          <div class="grow"><div class="t">${esc(m.name)}</div><div class="s">${esc(planOf(m.planId).name)} · باقي ${daysLeft(m)} يوم</div></div>
+          <div class="end"><button class="btn xs" onclick="openRenew('${m.id}')">تجديد</button></div></div>`).join('')
+      : '<div class="empty"><span class="e">👌</span>مفيش اشتراكات بتنتهي الأسبوع ده</div>'}
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📅</span>حصص النهاردة</h3>
+        ${cls.length ? cls.map(c => {
+          const bk = bookingsFor(c.id, T), full = bk.length >= c.cap;
+          return `<div class="lrow"><div class="ic">${full ? '🔴' : '🟢'}</div>
+            <div class="grow"><div class="t">${esc(c.name)} · ${fmtT(c.time)}</div>
+            <div class="s">${esc(trainerOf(c.trainer).name)} · ${esc(c.level)}</div>
+            <div class="bar ${full ? 'full' : ''}"><i style="width:${pct(bk.length, c.cap)}%"></i></div></div>
+            <div class="end"><b>${bk.length}/${c.cap}</b><div class="tiny mut">${full ? 'مكتمل' : 'متاح'}</div></div></div>`;
+        }).join('') : '<div class="empty"><span class="e">🛌</span>مفيش حصص النهاردة</div>'}
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">✅</span>آخر تسجيلات الحضور</h3><a class="tiny" href="#/r/checkin" style="font-weight:700">الكل ›</a></div>
+        ${checks.length ? checks.slice(-6).reverse().map(c => {
+          const m = memberOf(c.memberId);
+          return `<div class="lrow"><div class="ic">✅</div>
+            <div class="grow"><div class="t">${esc(m ? m.name : '—')}</div><div class="s">${fmtT(c.time)} · ${esc(branchOf(c.branch).short)}</div></div>
+            <div class="end"><span class="badge g">دخل</span></div></div>`;
+        }).join('') : '<div class="empty"><span class="e">👋</span>محدش سجل حضور لسه</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function quickSearch(v) {
+  const q = (v || '').trim();
+  const box = $('#quickResults'); if (!box) return;
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  const res = scopeMembers().filter(m => m.name.includes(q) || m.phone.includes(q.replace(/\D/g, ''))).slice(0, 5);
+  box.innerHTML = res.length ? res.map(m => `<div class="lrow" style="cursor:pointer" onclick="openMember('${m.id}')">
+      <div class="ic">👤</div><div class="grow"><div class="t">${esc(m.name)}</div>
+      <div class="s">${esc(m.phone)} · ${esc(planOf(m.planId).name)}</div></div>
+      <div class="end"><span class="badge ${memberState(m).cls}">${memberState(m).label}</span></div></div>`).join('')
+    : '<div class="empty" style="padding:10px">مفيش نتايج</div>';
+}
+
+/* ---------------- الأعضاء (استقبال + إدارة) ---------------- */
+function vMembers(active) {
+  const role = DB.session.role;
+  const all = scopeMembers();
+  const f = App.mFilter || 'all';
+  const q = (App.mQuery || '').trim();
+  let list = all.filter(m => {
+    if (f === 'active') return isActive(m);
+    if (f === 'soon') return m.status === 'active' && daysLeft(m) >= 0 && daysLeft(m) <= 7;
+    if (f === 'frozen') return m.status === 'frozen';
+    if (f === 'expired') return m.status === 'expired' || daysLeft(m) < 0;
+    if (f === 'due') return memberDue(m) > 0;
+    return true;
+  });
+  if (q) list = list.filter(m => m.name.includes(q) || m.phone.includes(q.replace(/\D/g, '')));
+  list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  const counts = {
+    all: all.length, active: all.filter(isActive).length,
+    soon: all.filter(m => m.status === 'active' && daysLeft(m) >= 0 && daysLeft(m) <= 7).length,
+    frozen: all.filter(m => m.status === 'frozen').length,
+    expired: all.filter(m => m.status === 'expired' || daysLeft(m) < 0).length,
+    due: all.filter(m => memberDue(m) > 0).length
+  };
+  return shell(role, active, `
+    ${topbar(role === 'manager' ? 'الأعضاء' : 'أعضاء ' + branchOf(DB.session.branch).short, num(list.length) + ' عضو')}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        ${branchSwitch()}
+        <div class="row" style="margin-top:10px">
+          <div class="field grow" style="margin-top:0"><input id="mSearch" placeholder="بحث بالاسم أو الموبايل" value="${esc(q)}" oninput="App.mQuery=this.value;render()"></div>
+          <button class="btn" style="align-self:flex-end" onclick="openNewMember()">➕</button>
+        </div>
+        <div class="seg mt12">
+          ${[['all', 'الكل'], ['active', 'نشط'], ['soon', 'ينتهي قريبًا'], ['frozen', 'موقوف'], ['expired', 'منتهي'], ['due', 'عليه متبقي']]
+      .map(([k, t]) => `<button class="${f === k ? 'on' : ''}" onclick="App.mFilter='${k}';render()">${t} ${counts[k] ? '(' + counts[k] + ')' : ''}</button>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        ${list.length ? list.map(m => {
+        const st = memberState(m), due = memberDue(m);
+        return `<div class="lrow" style="cursor:pointer" onclick="openMember('${m.id}')">
+          <div class="ic" style="background:${m.female ? '#fdf0f6' : '#eff7f7'}">${m.female ? '👩' : '👨'}</div>
+          <div class="grow"><div class="t ell">${esc(m.name)}</div>
+            <div class="s">${esc(m.phone)} · ${esc(planOf(m.planId).name)}</div>
+            ${due > 0 ? `<div class="tiny" style="color:#b45309;font-weight:700">متبقي ${money(due)}</div>` : ''}</div>
+          <div class="end"><span class="badge ${st.cls}">${st.label}</span>
+            <div class="tiny mut" style="margin-top:2px">${daysLeft(m) >= 0 ? 'باقي ' + daysLeft(m) + ' يوم' : 'خلص ' + Math.abs(daysLeft(m)) + ' يوم'}</div></div></div>`;
+      }).join('') : '<div class="empty"><span class="e">🔍</span>مفيش أعضاء بالفلتر ده</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+function vMemberFile(id) {
+  const m = memberOf(id); if (!m) return '<div class="wrap"><div class="card">العضو غير موجود</div></div>';
+  const role = DB.session.role;
+  const st = memberState(m), plan = planOf(m.planId), dl = daysLeft(m), due = memberDue(m);
+  const pays = DB.payments.filter(p => p.memberId === m.id).sort((a, b) => b.date.localeCompare(a.date));
+  const checks = DB.checkins.filter(c => c.memberId === m.id).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  const booked = DB.bookings.filter(b => b.memberId === m.id && b.date >= todayISO() && b.status === 'booked');
+  const canEdit = role === 'reception' || role === 'manager';
+  return shell(role, role === 'manager' ? '#/d/members' : '#/r/members', `
+    ${topbar('ملف العضو', esc(m.name))}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="between">
+          <div class="row"><div class="avatar" style="background:#eef7f7;color:var(--p);width:44px;height:44px;border-radius:14px;border-color:#dbeaea;font-size:15px">${m.female ? '👩' : '👨'}</div>
+            <div><div class="b" style="font-size:16px">${esc(m.name)}</div>
+            <div class="mut">${esc(m.phone)} · ${esc(branchOf(m.branch).name)}</div></div></div>
+          <span class="badge ${st.cls}">${st.label}</span>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi acc"><div class="k">باقي في الاشتراك</div><div class="v">${dl >= 0 ? num(dl) + ' يوم' : 'منتهي'}</div><div class="s">لحد ${fmtD(m.freeze ? m.freeze.to : m.end)}</div></div>
+          <div class="kpi ${due > 0 ? 'warn' : ''}"><div class="k">متبقي عليه</div><div class="v">${money(due)}</div><div class="s">${esc(plan.name)}</div></div>
+        </div>
+        <div class="kv"><span>نوع الاشتراك</span><b>${esc(plan.name)}${plan.kind === 'classes' ? ' · ' + num(m.credits || 0) + ' حصة' : ''}</b></div>
+        <div class="kv"><span>بداية الاشتراك</span><b>${fmtD(m.start)}</b></div>
+        <div class="kv"><span>نهاية الاشتراك</span><b>${fmtD(m.end)}</b></div>
+        ${m.freeze ? `<div class="kv"><span>إيقاف</span><b>${fmtD(m.freeze.from)} → ${fmtD(m.freeze.to)}</b></div>` : ''}
+        <div class="kv"><span>عضو من</span><b>${fmtD(m.join)}</b></div>
+        <div class="kv"><span>إجمالي المدفوع</span><b class="pos">${money(pays.reduce((s, p) => s + p.amount, 0))}</b></div>
+        <div class="kv"><span>قيمة الاشتراك</span><b>${money(m.price)}</b></div>
+        ${canEdit ? `<div class="btnrow">
+          <button class="btn" onclick="openRenew('${m.id}')">🔄 تجديد</button>
+          <button class="btn ghost" onclick="openPay('${m.id}')">💳 دفعة</button>
+          ${m.status === 'frozen'
+        ? `<button class="btn ghost" onclick="unfreeze('${m.id}')">▶️ استئناف</button>`
+        : `<button class="btn ghost" onclick="openFreeze('${m.id}')">⏸️ إيقاف</button>`}
+          <button class="btn dark" onclick="checkIn('${m.id}')">✅ تسجيل حضور</button>
+        </div>` : ''}
+      </div>
+
+      ${booked.length ? `<div class="card"><h3><span class="ic">📅</span>حصص محجوزة</h3>
+        ${booked.map(b => `<div class="lrow"><div class="ic">📅</div><div class="grow">
+          <div class="t">${esc(classOf(b.classId).name)}</div><div class="s">${wd(b.date)} ${fmtDS(b.date)} · ${fmtT(classOf(b.classId).time)}</div></div>
+          <div class="end"><span class="badge b">محجوز</span></div></div>`).join('')}</div>` : ''}
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">💳</span>المدفوعات</h3><span class="tiny mut">${pays.length} دفعة</span></div>
+        ${pays.length ? pays.slice(0, 8).map(p => `<div class="lrow"><div class="ic">${p.method === 'كاش' ? '💵' : '📲'}</div>
+          <div class="grow"><div class="t">${money(p.amount)} · ${esc(p.kind)}</div>
+          <div class="s">${fmtD(p.date)} · ${esc(p.method)} · ${esc(p.by)}</div></div>
+          <div class="end"><button class="btn xs ghost" onclick="showReceipt('${p.id}')">إيصال</button></div></div>`).join('')
+      : '<div class="empty"><span class="e">🧾</span>مفيش مدفوعات</div>'}
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">✅</span>سجل الحضور</h3><span class="tiny mut">${checks.length} زيارة</span></div>
+        ${checks.length ? checks.slice(0, 8).map(c => `<div class="lrow"><div class="ic">✅</div>
+          <div class="grow"><div class="t">${wd(c.date)} ${fmtDS(c.date)}</div><div class="s">${fmtT(c.time)} · ${esc(branchOf(c.branch).short)}</div></div>
+          <div class="end"><span class="badge g">حضر</span></div></div>`).join('')
+      : '<div class="empty"><span class="e">👋</span>مفيش حضور مسجل</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function openMember(id) { App.go('#/member/' + id); }
+/* ---------------- العمليات: عضو جديد، تجديد، إيقاف، حضور، دفع، إيصال ---------------- */
+function planOptions(sel) {
+  return DB.plans.map(p => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(p.name)} — ${money(p.price)}</option>`).join('');
+}
+function openNewMember() {
+  const u = DB.session, T = todayISO();
+  const brFixed = u.role === 'reception' ? u.branch : (App.branchFilter === 'all' ? 'smouha' : App.branchFilter);
+  openSheet('➕ تسجيل عضو جديد', `
+    <div class="field"><span>اسم العضو بالكامل</span><input id="nmName" placeholder="مثال: أحمد مصطفى عبد الرحمن"></div>
+    <div class="grid2">
+      <div class="field"><span>رقم الموبايل</span><input id="nmPhone" inputmode="numeric" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><span>النوع</span><select id="nmGender"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><span>الفرع</span>${u.role === 'reception'
+      ? `<input value="${esc(branchOf(brFixed).name)}" readonly>`
+      : `<select id="nmBranch">${DB.branches.map(b => `<option value="${b.id}" ${b.id === brFixed ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select>`}</div>
+      <div class="field"><span>تاريخ البداية</span><input id="nmStart" type="date" value="${T}"></div>
+    </div>
+    <div class="field"><span>الاشتراك</span><select id="nmPlan" onchange="nmPlanChange()">${planOptions('m1')}</select></div>
+    <div class="grid2">
+      <div class="field"><span>المدفوع الآن (ج.م)</span><input id="nmPaid" inputmode="numeric" value="900"></div>
+      <div class="field"><span>طريقة الدفع</span><select id="nmMethod"><option>كاش</option><option>فودافون كاش</option><option>انستاباي</option><option>فيزا</option></select></div>
+    </div>
+    <div class="note" id="nmHint">المتبقي بعد الدفعة: <b>0 ج.م</b> — تقدر تسجل دفعة جزئية والباقي يظهر على العضو.</div>
+    <div class="btnrow"><button class="btn block" onclick="saveNewMember()">تسجيل العضو وإصدار الإيصال</button></div>
+  `, { focus: 'nmName' });
+  const p = $('#nmPaid'); if (p) p.addEventListener('input', nmHintUpdate);
+}
+function nmPlanChange() {
+  const p = planOf($('#nmPlan').value);
+  $('#nmPaid').value = p.price; nmHintUpdate();
+}
+function nmHintUpdate() {
+  const p = planOf($('#nmPlan').value);
+  const paid = Number($('#nmPaid').value) || 0;
+  const h = $('#nmHint');
+  if (h) h.innerHTML = paid >= p.price
+    ? 'مدفوع بالكامل ✅ — المتبقي: <b>0 ج.م</b>'
+    : 'المتبقي على العضو: <b>' + money(p.price - paid) + '</b> من ' + money(p.price);
+}
+function saveNewMember() {
+  const u = DB.session;
+  const name = ($('#nmName').value || '').trim();
+  const phone = ($('#nmPhone').value || '').replace(/\s|-/g, '');
+  if (name.length < 5) return toast('اكتب اسم العضو بالكامل', 'err');
+  if (!/^01\d{9}$/.test(phone)) return toast('رقم الموبايل لازم ١١ رقم ويبدأ بـ 01', 'err');
+  if (DB.members.some(m => m.phone === phone)) return toast('الرقم ده مسجل لعضو تاني', 'err');
+  const branch = u.role === 'reception' ? u.branch : ($('#nmBranch') ? $('#nmBranch').value : 'smouha');
+  const plan = planOf($('#nmPlan').value);
+  const start = $('#nmStart').value || todayISO();
+  const paid = Math.max(0, Number($('#nmPaid').value) || 0);
+  const method = $('#nmMethod').value;
+  const end = plan.months ? addMonths(start, plan.months) : addDays(start, plan.days);
+  const m = {
+    id: 'M' + String(101 + DB.members.length + 1), name, female: $('#nmGender').value === 'f', phone,
+    phoneFmt: phone.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3'),
+    branch, planId: plan.id, start, end, price: plan.price,
+    credits: plan.kind === 'classes' ? plan.credits : null,
+    status: 'active', freeze: null, join: todayISO(), notes: ''
+  };
+  DB.members.push(m);
+  let pay = null;
+  if (paid > 0) {
+    pay = { id: 'P' + DB.seq.pay++, memberId: m.id, amount: paid, date: todayISO(), kind: paid >= plan.price ? 'اشتراك' : 'دفعة جزئية', method, branch, by: u.name, note: '' };
+    DB.payments.push(pay);
+  }
+  save(); closeSheet(); toast('تم تسجيل ' + name + ' ✅', 'ok');
+  if (pay) showReceipt(pay.id, true); else render();
+}
+
+function openRenew(id) {
+  const m = memberOf(id), u = DB.session;
+  const cur = planOf(m.planId);
+  const base = daysLeft(m) > 0 ? m.end : todayISO();
+  openSheet('🔄 تجديد اشتراك — ' + esc(m.name), `
+    <div class="note">الاشتراك الحالي: <b>${esc(cur.name)}</b> · ${daysLeft(m) > 0 ? 'باقي ' + daysLeft(m) + ' يوم (لحد ' + fmtD(m.end) + ')' : 'منتهي من ' + fmtD(m.end)}</div>
+    <div class="field"><span>الاشتراك الجديد</span><select id="rnPlan" onchange="rnUpdate()">${planOptions(m.planId)}</select></div>
+    <div class="field"><span>يبدأ من</span><select id="rnStart" onchange="rnUpdate()">
+      <option value="after">بعد انتهاء الحالي (${fmtD(base)})</option>
+      <option value="today">من النهاردة (${fmtD(todayISO())})</option>
+    </select></div>
+    <div class="grid2">
+      <div class="field"><span>المدفوع الآن (ج.م)</span><input id="rnPaid" inputmode="numeric" oninput="rnUpdate()"></div>
+      <div class="field"><span>طريقة الدفع</span><select id="rnMethod"><option>كاش</option><option>فودافون كاش</option><option>انستاباي</option><option>فيزا</option></select></div>
+    </div>
+    <div class="note" id="rnHint"></div>
+    <div class="btnrow"><button class="btn block" onclick="saveRenew('${m.id}')">تأكيد التجديد وإصدار الإيصال</button></div>
+  `);
+  App._renewMember = id;
+  const p = planOf(m.planId);
+  $('#rnPaid').value = p.price;
+  rnUpdate();
+}
+function rnUpdate() {
+  const plan = planOf($('#rnPlan').value);
+  const mode = $('#rnStart').value;
+  const m0 = App._renewMember ? memberOf(App._renewMember) : null;
+  const base = mode === 'today' ? todayISO() : (m0 && daysLeft(m0) > 0 ? m0.end : todayISO());
+  const end = plan.months ? addMonths(base, plan.months) : addDays(base, plan.days);
+  const paid = Math.max(0, Number($('#rnPaid').value) || 0);
+  const h = $('#rnHint');
+  if (h) h.innerHTML = `الاشتراك الجديد: <b>${esc(plan.name)}</b> من ${fmtD(base)} لحد <b>${fmtD(end)}</b>` +
+    (paid < plan.price ? ` · متبقي <b>${money(plan.price - paid)}</b>` : ' · مدفوع بالكامل ✅');
+}
+function saveRenew(id) {
+  const m = memberOf(id), u = DB.session;
+  const plan = planOf($('#rnPlan').value);
+  const mode = $('#rnStart').value;
+  const base = mode === 'today' ? todayISO() : (daysLeft(m) > 0 ? m.end : todayISO());
+  const paid = Math.max(0, Number($('#rnPaid').value) || 0);
+  const method = $('#rnMethod').value;
+  const wasExpired = m.status === 'expired' || daysLeft(m) < 0;
+  m.planId = plan.id;
+  m.price = plan.price;
+  m.start = base;
+  m.end = plan.months ? addMonths(base, plan.months) : addDays(base, plan.days);
+  if (plan.kind === 'classes') m.credits = (mode === 'today' ? 0 : (m.credits || 0)) + plan.credits;
+  m.status = 'active';
+  m.freeze = null;
+  let pay = null;
+  if (paid > 0) {
+    pay = { id: 'P' + DB.seq.pay++, memberId: m.id, amount: paid, date: todayISO(), kind: paid >= plan.price ? 'تجديد' : 'دفعة جزئية', method, branch: m.branch, by: u.name, note: plan.name };
+    DB.payments.push(pay);
+  }
+  save(); closeSheet();
+  toast('تم تجديد اشتراك ' + m.name + ' لحد ' + fmtDS(m.end), 'ok');
+  if (pay) showReceipt(pay.id, true); else render();
+}
+
+function openFreeze(id) {
+  const m = memberOf(id), T = todayISO();
+  openSheet('⏸️ إيقاف اشتراك — ' + esc(m.name), `
+    <div class="note">الأيام المتبقية (${daysLeft(m)} يوم) بتتحفظ، والاشتراك بيتمدد بنفس مدة الإيقاف لما يرجع.</div>
+    <div class="grid2">
+      <div class="field"><span>من تاريخ</span><input id="fzFrom" type="date" value="${T}"></div>
+      <div class="field"><span>إلى تاريخ</span><input id="fzTo" type="date" value="${addDays(T, 7)}"></div>
+    </div>
+    <div class="field"><span>السبب (اختياري)</span><select id="fzWhy"><option>سفر</option><option>إصابة</option><option>ظروف شخصية</option><option>أخرى</option></select></div>
+    <div class="btnrow"><button class="btn block" onclick="saveFreeze('${m.id}')">تأكيد الإيقاف</button></div>
+  `);
+}
+function saveFreeze(id) {
+  const m = memberOf(id);
+  const from = $('#fzFrom').value, to = $('#fzTo').value;
+  if (!from || !to || diffDays(from, to) <= 0) return toast('راجع تواريخ الإيقاف', 'err');
+  m.status = 'frozen'; m.freeze = { from, to };
+  save(); closeSheet(); toast('تم إيقاف اشتراك ' + m.name + ' لحد ' + fmtDS(to), 'ok'); render();
+}
+function unfreeze(id) {
+  const m = memberOf(id);
+  if (!m.freeze) { m.status = 'active'; save(); return render(); }
+  const frozenDays = Math.max(0, Math.min(diffDays(m.freeze.from, m.freeze.to), diffDays(m.freeze.from, todayISO())));
+  m.end = addDays(m.end, frozenDays || diffDays(m.freeze.from, m.freeze.to));
+  m.status = 'active';
+  const was = m.freeze;
+  m.freeze = null;
+  save(); toast('تم استئناف الاشتراك — اتمدد ' + (frozenDays || diffDays(was.from, was.to)) + ' يوم', 'ok'); render();
+}
+
+function openPay(id) {
+  const m = memberOf(id), u = DB.session;
+  const due = memberDue(m);
+  const suggested = due > 0 ? due : planOf(m.planId).price;
+  openSheet('💳 تسجيل دفعة — ' + esc(m.name), `
+    <div class="note">${due > 0 ? 'المتبقي على العضو: <b>' + money(due) + '</b>' : 'مفيش متبقي على العضو — دي هتتسجل كدفعة مقدمة.'}</div>
+    <div class="field"><span>المبلغ (ج.م)</span><input id="pyAmt" inputmode="numeric" value="${suggested}"></div>
+    <div class="grid2">
+      <div class="field"><span>نوع الدفعة</span><select id="pyKind">
+        <option ${due > 0 ? 'selected' : ''}>سداد متبقي</option><option>اشتراك</option><option>تجديد</option><option>حصص</option><option>دفعة مقدمة</option>
+      </select></div>
+      <div class="field"><span>طريقة الدفع</span><select id="pyMethod"><option>كاش</option><option>فودافون كاش</option><option>انستاباي</option><option>فيزا</option></select></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn block" onclick="savePay('${m.id}')">تسجيل الدفعة وإصدار الإيصال</button>
+    </div>
+  `);
+}
+function savePay(id) {
+  const m = memberOf(id), u = DB.session;
+  const amt = Number($('#pyAmt').value) || 0;
+  if (amt <= 0) return toast('اكتب مبلغ صحيح', 'err');
+  const pay = {
+    id: 'P' + DB.seq.pay++, memberId: m.id, amount: amt, date: todayISO(),
+    kind: $('#pyKind').value, method: $('#pyMethod').value, branch: m.branch, by: u.name, note: ''
+  };
+  DB.payments.push(pay); save(); closeSheet();
+  toast('تم تسجيل ' + money(amt), 'ok');
+  showReceipt(pay.id, true);
+}
+
+function showReceipt(pid, afterAction) {
+  const p = DB.payments.find(x => x.id === pid); if (!p) return;
+  const m = memberOf(p.memberId), plan = planOf(m.planId), due = memberDue(m);
+  openSheet('🧾 إيصال دفع', `
+    <div class="receipt" id="receiptBox">
+      <div class="rh">
+        <div class="n">برو جيم</div>
+        <div class="tiny mut">${esc(branchOf(p.branch).name)} · ${esc(branchOf(p.branch).phone)}</div>
+        <div class="tiny mut">${esc(branchOf(p.branch).addr)}</div>
+      </div>
+      <div class="rrow"><span>رقم الإيصال</span><b>${esc(p.id)}</b></div>
+      <div class="rrow"><span>التاريخ</span><b>${fmtD(p.date)} · ${fmtT(nowTime())}</b></div>
+      <div class="rrow"><span>العضو</span><b>${esc(m.name)}</b></div>
+      <div class="rrow"><span>الموبايل</span><b>${esc(m.phone)}</b></div>
+      <div class="rrow"><span>الاشتراك</span><b>${esc(plan.name)}</b></div>
+      <div class="rrow"><span>نوع الدفعة</span><b>${esc(p.kind)}</b></div>
+      <div class="rrow"><span>طريقة الدفع</span><b>${esc(p.method)}</b></div>
+      <div class="rrow total"><span>المبلغ المدفوع</span><span>${money(p.amount)}</span></div>
+      <div class="rrow"><span>قيمة الاشتراك</span><b>${money(m.price)}</b></div>
+      <div class="rrow"><span>المتبقي</span><b class="${due > 0 ? 'neg' : 'pos'}">${money(due)}</b></div>
+      <div class="rrow"><span>الاشتراك ساري لحد</span><b>${fmtD(m.freeze ? m.freeze.to : m.end)}</b></div>
+      <div class="rrow"><span>الكاشير</span><b>${esc(p.by)}</b></div>
+      <div class="stamp">مدفوع</div>
+      <div class="tiny mut center" style="margin-top:8px">شكرًا ليك — الإيصال ده مستند رسمي بالدفعة</div>
+    </div>
+    <div class="btnrow no-print">
+      <button class="btn" onclick="window.print()">🖨️ طباعة</button>
+      <button class="btn ghost" onclick="closeSheet();render()">تم</button>
+    </div>
+  `);
+}
+
+/* ---------------- تسجيل الحضور ---------------- */
+function checkIn(id) {
+  const m = memberOf(id);
+  if (!m) return;
+  const T = todayISO();
+  if (DB.checkins.some(c => c.memberId === m.id && c.date === T)) { toast('العضو ده مسجل حضور النهاردة بالفعل', 'err'); return; }
+  if (m.status === 'frozen') { toast('الاشتراك موقوف — لازم استئناف الأول', 'err'); return; }
+  if (m.status === 'expired' || daysLeft(m) < 0) { toast('الاشتراك منتهي — جدد الأول', 'err'); return; }
+  DB.checkins.push({ id: 'K' + DB.seq.chk++, memberId: m.id, date: T, time: nowTime(), branch: m.branch, by: DB.session.name });
+  save();
+  toast('✅ ' + m.name + ' — باقي ' + daysLeft(m) + ' يوم', 'ok');
+  render();
+}
+function vCheckin() {
+  const u = DB.session, T = todayISO();
+  const br = u.branch;
+  const checks = DB.checkins.filter(c => c.date === T && (br === 'all' || c.branch === br)).sort((a, b) => b.time.localeCompare(a.time));
+  const act = DB.members.filter(m => isActive(m) && (br === 'all' || m.branch === br));
+  const notIn = act.filter(m => !checks.some(c => c.memberId === m.id));
+  return shell('reception', '#/r/checkin', `
+    ${topbar('تسجيل حضور', 'اليوم: ' + wd(T) + ' ' + fmtD(T))}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <h3><span class="ic">📱</span>ادخل رقم الموبايل</h3>
+        <div class="field"><input id="chkPhone" inputmode="numeric" placeholder="01xxxxxxxxx" onkeydown="if(event.key==='Enter')chkSearch()"></div>
+        <div class="btnrow"><button class="btn block" onclick="chkSearch()">بحث وتسجيل</button></div>
+        <div id="chkResult"></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi acc"><div class="k">حضور اليوم</div><div class="v">${num(checks.length)}</div><div class="s">من ${num(act.length)} نشط</div></div>
+        <div class="kpi"><div class="k">متوقع لسه</div><div class="v">${num(notIn.length)}</div><div class="s">عضو مسجلش</div></div>
+      </div>
+      <div class="card">
+        <div class="hd"><h3><span class="ic">✅</span>اللي حضروا النهاردة</h3><span class="badge g">${checks.length}</span></div>
+        ${checks.length ? checks.map(c => {
+          const m = memberOf(c.memberId);
+          return `<div class="lrow"><div class="ic">✅</div>
+            <div class="grow"><div class="t">${esc(m ? m.name : '—')}</div><div class="s">${fmtT(c.time)} · ${esc(planOf(m.planId).name)} · باقي ${daysLeft(m)} يوم</div></div>
+            <div class="end"><span class="badge g">حضر</span></div></div>`;
+        }).join('') : '<div class="empty"><span class="e">👋</span>محدش سجل لسه</div>'}
+      </div>
+      <div class="card">
+        <h3><span class="ic">👥</span>أعضاء نشطين — تسجيل سريع</h3>
+        <div class="pill-list">${notIn.slice(0, 12).map(m => `<span style="cursor:pointer" onclick="checkIn('${m.id}')">${esc(m.name.split(' ').slice(0, 2).join(' '))} ＋</span>`).join('')}</div>
+        ${notIn.length > 12 ? '<p class="tiny mut" style="margin-top:8px">وفي ' + (notIn.length - 12) + ' غيرهم — استخدم البحث.</p>' : ''}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function chkSearch() {
+  const v = ($('#chkPhone').value || '').replace(/\D/g, '');
+  const box = $('#chkResult');
+  if (v.length < 4) { box.innerHTML = '<div class="empty" style="padding:8px">اكتب ٤ أرقام على الأقل</div>'; return; }
+  const res = DB.members.filter(m => m.phone.includes(v)).slice(0, 3);
+  if (!res.length) { box.innerHTML = '<div class="empty" style="padding:8px">مفيش عضو بالرقم ده</div>'; return; }
+  box.innerHTML = res.map(m => {
+    const st = memberState(m);
+    const done = DB.checkins.some(c => c.memberId === m.id && c.date === todayISO());
+    return `<div class="lrow"><div class="ic">${m.female ? '👩' : '👨'}</div>
+      <div class="grow"><div class="t">${esc(m.name)}</div>
+      <div class="s">${esc(planOf(m.planId).name)} · ${st.label} · باقي ${daysLeft(m)} يوم</div></div>
+      <div class="end">${done ? '<span class="badge g">حضر ✓</span>'
+        : `<button class="btn xs" onclick="checkIn('${m.id}')">تسجيل</button>`}</div></div>`;
+  }).join('');
+}
+
+/* ---------------- المدفوعات (استقبال) ---------------- */
+function vPayments() {
+  const u = DB.session, T = todayISO(), br = u.branch;
+  const rows = DB.payments.filter(p => br === 'all' || p.branch === br).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+  const today = rows.filter(p => p.date === T);
+  const month = rows.filter(p => monthKey(p.date) === monthKey(T));
+  const byMethod = {};
+  today.forEach(p => byMethod[p.method] = (byMethod[p.method] || 0) + p.amount);
+  return shell('reception', '#/r/pay', `
+    ${topbar('المدفوعات', 'تحصيل ' + branchOf(br).short)}
+    <div class="wrap">
+      <div class="kpis" style="margin-top:-10px">
+        <div class="kpi acc"><div class="k">تحصيل اليوم</div><div class="v">${money(today.reduce((s, p) => s + p.amount, 0))}</div><div class="s">${today.length} عملية</div></div>
+        <div class="kpi"><div class="k">تحصيل الشهر</div><div class="v">${money(month.reduce((s, p) => s + p.amount, 0))}</div><div class="s">${month.length} عملية</div></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🧮</span>حسب طريقة الدفع — النهاردة</h3>
+        ${Object.keys(byMethod).length ? Object.entries(byMethod).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join('')
+      : '<div class="empty" style="padding:8px">مفيش تحصيل النهاردة</div>'}
+      </div>
+      <div class="card">
+        <h3><span class="ic">➕</span>تسجيل دفعة سريعة</h3>
+        <div class="field"><input id="paySearch" placeholder="اسم العضو أو رقم الموبايل" oninput="paySearch(this.value)"></div>
+        <div id="payResults"></div>
+      </div>
+      <div class="card">
+        <div class="hd"><h3><span class="ic">💳</span>آخر العمليات</h3></div>
+        ${rows.length ? rows.slice(0, 15).map(p => {
+        const m = memberOf(p.memberId);
+        return `<div class="lrow"><div class="ic">${p.method === 'كاش' ? '💵' : '📲'}</div>
+          <div class="grow"><div class="t">${money(p.amount)} · ${esc(m ? m.name : '—')}</div>
+          <div class="s">${fmtD(p.date)} · ${esc(p.kind)} · ${esc(p.method)} · ${esc(p.id)}</div></div>
+          <div class="end"><button class="btn xs ghost" onclick="showReceipt('${p.id}')">إيصال</button></div></div>`;
+      }).join('') : '<div class="empty"><span class="e">🧾</span>مفيش عمليات</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function paySearch(v) {
+  const q = (v || '').trim();
+  const box = $('#payResults'); if (!box) return;
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  const res = scopeMembers().filter(m => m.name.includes(q) || m.phone.includes(q.replace(/\D/g, ''))).slice(0, 4);
+  box.innerHTML = res.map(m => {
+    const due = memberDue(m);
+    return `<div class="lrow"><div class="ic">👤</div>
+      <div class="grow"><div class="t">${esc(m.name)}</div><div class="s">${esc(planOf(m.planId).name)} · ${due > 0 ? 'متبقي ' + money(due) : 'مسدد'}</div></div>
+      <div class="end"><button class="btn xs" onclick="openPay('${m.id}')">دفعة</button></div></div>`;
+  }).join('') || '<div class="empty" style="padding:8px">مفيش نتايج</div>';
+}
+
+/* ---------------- الحصص (استقبال — عرض) ---------------- */
+function vReceptionClasses() {
+  const u = DB.session, T = todayISO(), br = u.branch;
+  const sel = App.rDay == null ? new Date().getDay() : App.rDay;
+  const list = DB.classes.filter(c => c.day === sel && (br === 'all' || c.branch === br)).sort((a, b) => a.time.localeCompare(b.time));
+  const date = nextOcc(sel, T);
+  return shell('reception', '#/r/classes', `
+    ${topbar('جدول الحصص', 'الأسبوع — ' + branchOf(br).short)}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="daynav">${WEEK_ORDER.map(d => {
+    const dt = nextOcc(d, T);
+    return `<button class="${sel === d ? 'on' : ''}" onclick="App.rDay=${d};render()"><span class="d">${fmtDS(dt).split(' ')[0]}</span>${DAYS_S[d]}</button>`;
+  }).join('')}</div>
+      </div>
+      <div class="${list.length > 1 ? 'cls-grid' : ''}">
+      ${list.length ? list.map(c => {
+    const bk = bookingsFor(c.id, date), full = bk.length >= c.cap;
+    return `<div class="cls ${full ? 'full' : ''}">
+        <div class="between"><div class="nm">${esc(c.name)}</div><span class="time">${fmtT(c.time)}</span></div>
+        <div class="meta">${esc(trainerOf(c.trainer).name)} · ${esc(branchOf(c.branch).short)} · ${esc(c.level)}</div>
+        <div class="bar ${full ? 'full' : ''}"><i style="width:${pct(bk.length, c.cap)}%"></i></div>
+        <div class="foot"><span class="tiny mut">${bk.length}/${c.cap} · ${full ? 'مكتمل' : 'فاضل ' + (c.cap - bk.length)}</span>
+          <span class="grow"></span>
+          <button class="btn xs ghost" onclick="showAttendees('${c.id}','${date}')">قائمة الحضور</button></div></div>`;
+  }).join('') : '<div class="card"><div class="empty"><span class="e">📭</span>مفيش حصص في اليوم ده</div></div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function showAttendees(classId, date) {
+  const c = classOf(classId);
+  const bk = bookingsFor(classId, date);
+  openSheet('👥 حضور: ' + esc(c.name) + ' — ' + fmtDS(date), `
+    <div class="note">${esc(trainerOf(c.trainer).name)} · ${fmtT(c.time)} · ${bk.length}/${c.cap} محجوز</div>
+    ${bk.length ? bk.map(b => {
+    const m = memberOf(b.memberId);
+    return `<div class="lrow"><div class="ic">👤</div><div class="grow"><div class="t">${esc(m.name)}</div>
+        <div class="s">${esc(m.phone)} · ${esc(planOf(m.planId).name)}</div></div>
+        <div class="end"><span class="badge ${b.status === 'attended' ? 'g' : b.status === 'no_show' ? 'r' : 'b'}">${b.status === 'attended' ? 'حضر' : b.status === 'no_show' ? 'غائب' : 'محجوز'}</span></div></div>`;
+  }).join('') : '<div class="empty">مفيش حجوزات</div>'}
+    <div class="btnrow"><button class="btn ghost block" onclick="closeSheet()">إغلاق</button></div>
+  `);
+}
+/* ---------------- لوحة تحكم الإدارة ---------------- */
+function sumPay(filter) { return DB.payments.filter(filter).reduce((s, p) => s + p.amount, 0); }
+function sumExp(filter) { return DB.expenses.filter(filter).reduce((s, e) => s + e.amount, 0); }
+function brMatch(x, br) { return br === 'all' || x.branch === br || x.branch === 'all'; }
+function dashStats(br, from, to) {
+  const inR = d => d >= from && d <= to;
+  const income = sumPay(p => brMatch(p, br) && inR(p.date));
+  const expenses = sumExp(e => brMatch(e, br) && inR(e.date));
+  return { income, expenses, net: income - expenses };
+}
+function vDashboard() {
+  const T = todayISO(), br = App.branchFilter;
+  const mem = DB.members.filter(m => br === 'all' || m.branch === br);
+  const act = mem.filter(isActive);
+  const expiring = mem.filter(m => m.status === 'active' && daysLeft(m) >= 0 && daysLeft(m) <= 7).sort((a, b) => daysLeft(a) - daysLeft(b));
+  const todayChecks = DB.checkins.filter(c => c.date === T && brMatch(c, br));
+  const cls = todayClasses(br === 'all' ? null : br);
+  const occ = cls.reduce((s, c) => s + bookingsFor(c.id, T).length, 0);
+  const cap = cls.reduce((s, c) => s + c.cap, 0);
+  const day = dashStats(br, T, T);
+  const mk = monthKey(T);
+  const month = dashStats(br, mk + '-01', T);
+  const roll = dashStats(br, addDays(T, -29), T);
+  const last7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = addDays(T, -i);
+    last7.push({ d, v: sumPay(p => brMatch(p, br) && p.date === d) });
+  }
+  const maxV = Math.max(...last7.map(x => x.v), 1);
+  const recent = DB.payments.filter(p => brMatch(p, br)).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 6);
+  return shell('manager', '#/d', `
+    ${topbar('لوحة التحكم', 'برو جيم · ' + wd(T) + ' ' + fmtD(T))}
+    <div class="wrap">
+      <div style="margin-top:-10px">${branchSwitch()}</div>
+      <div class="kpis">
+        <div class="kpi acc"><div class="k">أعضاء نشطين</div><div class="v">${num(act.length)}</div><div class="s">من ${num(mem.length)} عضو مسجل</div></div>
+        <div class="kpi ${expiring.length ? 'warn' : ''}"><div class="k">تنتهي هذا الأسبوع</div><div class="v">${num(expiring.length)}</div><div class="s">فرصة تجديد</div></div>
+        <div class="kpi"><div class="k">حضور اليوم</div><div class="v">${num(todayChecks.length)}</div><div class="s">${pct(todayChecks.length, act.length)}% من النشطين</div></div>
+        <div class="kpi"><div class="k">إشغال الحصص اليوم</div><div class="v">${cap ? pct(occ, cap) + '%' : '—'}</div><div class="s">${occ}/${cap} مكان</div></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">إيراد اليوم</div><div class="v pos">${money(day.income)}</div><div class="s">${todayChecks.length} زيارة · صافي ${money(day.net)}</div></div>
+        <div class="kpi"><div class="k">إيراد آخر ٣٠ يوم</div><div class="v pos">${money(roll.income)}</div><div class="s">${monthName(mk)} حتى اليوم ${money(month.income)}</div></div>
+        <div class="kpi"><div class="k">مصروفات آخر ٣٠ يوم</div><div class="v neg">${money(roll.expenses)}</div><div class="s">${monthName(mk)} ${money(month.expenses)}</div></div>
+        <div class="kpi acc"><div class="k">صافي الربح — ٣٠ يوم</div><div class="v">${money(roll.net)}</div><div class="s">هامش ${roll.income ? pct(roll.net, roll.income) : 0}%</div></div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">📈</span>إيراد آخر ٧ أيام</h3><span class="badge n">${money(last7.reduce((s, x) => s + x.v, 0))}</span></div>
+        <div class="chart">${last7.map(x => `<div class="col">
+          <div class="vl">${x.v ? num(Math.round(x.v / 1000)) + 'k' : ''}</div>
+          <div class="bx" style="height:${Math.max(3, Math.round(x.v / maxV * 92))}%"></div>
+          <div class="lb">${DAYS_S[parse(x.d).getDay()]}</div></div>`).join('')}</div>
+      </div>
+
+      <div class="card">
+        <div class="hd"><h3><span class="ic">⏰</span>اشتراكات تنتهي خلال ٧ أيام</h3><span class="badge a">${expiring.length}</span></div>
+        ${expiring.length ? expiring.slice(0, 7).map(m => `<div class="lrow"><div class="ic">${daysLeft(m) <= 2 ? '🔴' : '🟡'}</div>
+          <div class="grow"><div class="t">${esc(m.name)}</div><div class="s">${esc(planOf(m.planId).name)} · ${esc(branchOf(m.branch).short)} · ينتهي ${fmtDS(m.end)}</div></div>
+          <div class="end"><b>${daysLeft(m)} يوم</b><div><button class="btn xs" style="margin-top:4px" onclick="openRenew('${m.id}')">تجديد</button></div></div></div>`).join('')
+      : '<div class="empty"><span class="e">👌</span>مفيش اشتراكات قربت تخلص</div>'}
+      </div>
+
+      <div class="cols2">
+        <div>
+          <div class="card">
+            <div class="hd"><h3><span class="ic">📅</span>إشغال حصص النهاردة</h3><a class="tiny" href="#/d/classes" style="font-weight:700">الجدول ›</a></div>
+            ${cls.length ? cls.map(c => {
+    const bk = bookingsFor(c.id, T), full = bk.length >= c.cap;
+    return `<div style="padding:8px 0;border-bottom:1px solid #eef3f4">
+              <div class="between"><div><div class="t" style="font-weight:700;font-size:13.5px">${esc(c.name)}</div>
+              <div class="tiny mut">${fmtT(c.time)} · ${esc(trainerOf(c.trainer).name)} · ${esc(branchOf(c.branch).short)}</div></div>
+              <b class="tiny">${bk.length}/${c.cap}</b></div>
+              <div class="bar ${full ? 'full' : bk.length / c.cap > .75 ? 'warn' : ''}"><i style="width:${pct(bk.length, c.cap)}%"></i></div></div>`;
+  }).join('') : '<div class="empty">مفيش حصص النهاردة</div>'}
+          </div>
+          <div class="card">
+            <div class="hd"><h3><span class="ic">✅</span>حضور اليوم</h3><span class="badge g">${todayChecks.length}</span></div>
+            ${todayChecks.length ? todayChecks.slice(-6).reverse().map(c => {
+    const m = memberOf(c.memberId);
+    return `<div class="lrow"><div class="ic">✅</div><div class="grow"><div class="t">${esc(m ? m.name : '—')}</div>
+              <div class="s">${fmtT(c.time)} · ${esc(branchOf(c.branch).short)}</div></div></div>`;
+  }).join('') : '<div class="empty">محدش سجل حضور</div>'}
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="hd"><h3><span class="ic">💳</span>آخر التحصيلات</h3><a class="tiny" href="#/d/reports" style="font-weight:700">التقارير ›</a></div>
+            ${recent.length ? recent.map(p => {
+    const m = memberOf(p.memberId);
+    return `<div class="lrow"><div class="ic">${p.method === 'كاش' ? '💵' : '📲'}</div>
+              <div class="grow"><div class="t">${esc(m ? m.name : '—')}</div><div class="s">${fmtDS(p.date)} · ${esc(p.kind)}</div></div>
+              <div class="end"><b class="pos">${money(p.amount)}</b></div></div>`;
+  }).join('') : '<div class="empty">مفيش تحصيل</div>'}
+          </div>
+          <div class="card">
+            <h3><span class="ic">🏋️</span>المدربين النهاردة</h3>
+            ${DB.trainers.filter(t => br === 'all' || t.branch === br).map(t => {
+    const cs = DB.classes.filter(c => c.trainer === t.id);
+    const today = cs.filter(c => c.day === parse(T).getDay());
+    return `<div class="lrow"><div class="ic">🧑‍🏫</div>
+              <div class="grow"><div class="t">${esc(t.name)}</div><div class="s">${esc(t.spec)} · ${cs.length} حصة أسبوعيًا</div></div>
+              <div class="end">${today.length ? `<span class="badge b">${today.length} النهاردة</span>` : '<span class="badge n">راحة</span>'}</div></div>`;
+  }).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+/* ---------------- الحصص والمدربين (إدارة) ---------------- */
+function vAdminClasses() {
+  const T = todayISO(), br = App.branchFilter;
+  const sel = App.aDay == null ? new Date().getDay() : App.aDay;
+  const list = DB.classes.filter(c => c.day === sel && (br === 'all' || c.branch === br)).sort((a, b) => a.time.localeCompare(b.time));
+  const date = nextOcc(sel, T);
+  const all = DB.classes.filter(c => br === 'all' || c.branch === br);
+  return shell('manager', '#/d/classes', `
+    ${topbar('الحصص والمدربين', 'الجدول الأسبوعي وإشغال الحصص')}
+    <div class="wrap">
+      <div style="margin-top:-10px">${branchSwitch()}</div>
+      <div class="card">
+        <div class="daynav">${WEEK_ORDER.map(d => {
+    const dt = nextOcc(d, T);
+    return `<button class="${sel === d ? 'on' : ''}" onclick="App.aDay=${d};render()"><span class="d">${fmtDS(dt).split(' ')[0]}</span>${DAYS_S[d]}</button>`;
+  }).join('')}</div>
+        <div class="tiny mut" style="margin-top:8px">${wd(date)} ${fmtD(date)} · ${list.length} حصة · ${list.reduce((s, c) => s + c.cap, 0)} مكان</div>
+      </div>
+      <div class="${list.length > 1 ? 'cls-grid' : ''}">
+      ${list.length ? list.map(c => {
+    const bk = bookingsFor(c.id, date), full = bk.length >= c.cap;
+    return `<div class="cls ${full ? 'full' : ''}">
+          <div class="between"><div class="nm">${esc(c.name)}</div><span class="time">${fmtT(c.time)}</span></div>
+          <div class="meta">${esc(trainerOf(c.trainer).name)} · ${esc(branchOf(c.branch).short)} · ${esc(c.level)} · ${c.dur} د</div>
+          <div class="bar ${full ? 'full' : bk.length / c.cap > .75 ? 'warn' : ''}"><i style="width:${pct(bk.length, c.cap)}%"></i></div>
+          <div class="foot"><span class="tiny mut">${bk.length}/${c.cap} · إشغال ${pct(bk.length, c.cap)}%</span><span class="grow"></span>
+            <button class="btn xs ghost" onclick="showAttendees('${c.id}','${date}')">الحضور</button></div></div>`;
+  }).join('') : '<div class="card"><div class="empty"><span class="e">📭</span>مفيش حصص في اليوم ده</div></div>'}
+      </div>
+
+      <div class="sec-title">🧑‍🏫 المدربين</div>
+      <div class="${DB.trainers.length > 1 ? 'cls-grid' : ''}">
+        ${DB.trainers.filter(t => br === 'all' || t.branch === br).map(t => {
+    const cs = DB.classes.filter(c => c.trainer === t.id);
+    const occ = cs.reduce((s, c) => s + bookingsFor(c.id, nextOcc(c.day, T)).length, 0);
+    const cap = cs.reduce((s, c) => s + c.cap, 0);
+    return `<div class="cls">
+          <div class="between"><div class="row"><div class="avatar" style="background:#eef7f7;color:var(--p);border-color:#dbeaea">${esc(t.name.split(' ')[1] ? t.name.split(' ')[1].slice(0, 1) : 'م')}</div>
+            <div><div class="nm">${esc(t.name)}</div><div class="meta">${esc(t.spec)}</div></div></div>
+            <span class="badge n">${esc(branchOf(t.branch).short)}</span></div>
+          <div class="kv" style="margin-top:6px"><span>حصص أسبوعيًا</span><b>${cs.length}</b></div>
+          <div class="kv"><span>إشغال الحصص القادمة</span><b>${cap ? pct(occ, cap) + '%' : '—'}</b></div>
+          <div class="kv"><span>الموبايل</span><b dir="ltr">${esc(t.phone)}</b></div>
+          <div class="pill-list">${cs.map(c => `<span>${esc(c.name)} · ${DAYS_S[c.day]}</span>`).join('')}</div>
+        </div>`;
+  }).join('')}
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📊</span>إشغال الحصص — الأسبوع الجاي</h3>
+        <div class="hbars">${all.map(c => {
+    const d = nextOcc(c.day, T), b = bookingsFor(c.id, d).length, p = pct(b, c.cap);
+    return `<div class="hbar"><div class="t"><span>${esc(c.name)} · ${DAYS_S[c.day]} ${fmtT(c.time)}</span><b>${b}/${c.cap}</b></div>
+          <div class="bar ${p >= 100 ? 'full' : p >= 75 ? 'warn' : ''}"><i style="width:${p}%"></i></div></div>`;
+  }).join('')}</div>
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+/* ---------------- التقارير ---------------- */
+function vReports() {
+  const T = todayISO();
+  const months = [];
+  for (let i = 5; i >= 0; i--) months.push(monthKey(addMonths(T, -i)));
+  const curMk = monthKey(T);
+  const mk = App.repMonth && months.includes(App.repMonth) ? App.repMonth : months[months.length - 2];
+  const from = mk + '-01';
+  const to = mk === monthKey(T) ? T : addDays(addMonths(from, 1), -1);
+  const scope = ['all', ...DB.branches.map(b => b.id)];
+
+  const rows = scope.map(br => {
+    const pays = DB.payments.filter(p => brMatch(p, br) && p.date >= from && p.date <= to);
+    const exps = DB.expenses.filter(e => brMatch(e, br) && e.date >= from && e.date <= to);
+    const income = pays.reduce((s, p) => s + p.amount, 0);
+    const expense = exps.reduce((s, e) => s + e.amount, 0);
+    const renewals = pays.filter(p => p.kind === 'تجديد').length;
+    const newSubs = pays.filter(p => p.kind === 'اشتراك').length;
+    const bks = DB.bookings.filter(b => {
+      const c = classOf(b.classId); if (!c) return false;
+      if (br !== 'all' && c.branch !== br) return false;
+      return b.date >= from && b.date <= to && b.status !== 'booked';
+    });
+    const att = bks.filter(b => b.status === 'attended').length;
+    const rate = bks.length ? pct(att, bks.length) : 0;
+    const checks = DB.checkins.filter(c => brMatch(c, br) && c.date >= from && c.date <= to).length;
+    return { br, name: br === 'all' ? 'الإجمالي' : branchOf(br).short, income, expense, net: income - expense, renewals, newSubs, att, rate, checks, sessions: bks.length };
+  });
+
+  const monthPays = DB.payments.filter(p => p.date >= from && p.date <= to);
+  const byClass = {};
+  DB.bookings.filter(b => b.date >= from && b.date <= to && b.status !== 'booked').forEach(b => {
+    const c = classOf(b.classId); if (!c) return;
+    byClass[c.id] = byClass[c.id] || { c, n: 0, att: 0 };
+    byClass[c.id].n++; if (b.status === 'attended') byClass[c.id].att++;
+  });
+  const pop = Object.values(byClass).sort((a, b) => b.n - a.n).slice(0, 6);
+  const maxPop = Math.max(...pop.map(p => p.n), 1);
+
+  const income6 = months.map(m => {
+    const v = sumPay(p => p.date.slice(0, 7) === m);
+    const e = sumExp(x => x.date.slice(0, 7) === m);
+    return { m, v, e };
+  });
+  const maxInc = Math.max(...income6.map(x => Math.max(x.v, x.e)), 1);
+  const methods = {};
+  monthPays.forEach(p => methods[p.method] = (methods[p.method] || 0) + p.amount);
+
+  return shell('manager', '#/d/reports', `
+    ${topbar('التقارير', monthName(mk) + ' · ' + branchOf(App.branchFilter).name)}
+    <div class="wrap">
+      <div style="margin-top:-10px">${branchSwitch()}</div>
+      <div class="card">
+        <div class="field" style="margin-top:0"><span>الشهر</span>
+          <select onchange="App.repMonth=this.value;render()">${months.slice().reverse().map(m => `<option value="${m}" ${m === mk ? 'selected' : ''}>${monthName(m)}${m === curMk ? ' (حتى اليوم)' : ''}</option>`).join('')}</select></div>
+        ${mk === curMk ? '<div class="note amber">الشهر الحالي لسه شغال — الأرقام من أول الشهر لحد النهاردة.</div>' : ''}
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi acc"><div class="k">إيراد الشهر</div><div class="v">${money(rows[0].income)}</div><div class="s">${monthPays.length} عملية دفع</div></div>
+          <div class="kpi"><div class="k">صافي الربح</div><div class="v ${rows[0].net >= 0 ? 'pos' : 'neg'}">${money(rows[0].net)}</div><div class="s">بعد مصروفات ${money(rows[0].expense)}</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🏢</span>مقارنة الفروع</h3>
+        <div class="tblwrap"><table>
+          <thead><tr><th>الفرع</th><th>إيراد</th><th>مصروفات</th><th>صافي</th><th>تجديدات</th><th>حضور</th><th>معدل الحضور</th></tr></thead>
+          <tbody>${rows.map(r => `<tr${r.br === 'all' ? ' style="font-weight:800;background:#f8fbfb"' : ''}>
+            <td>${esc(r.name)}</td><td class="pos">${money(r.income)}</td><td class="neg">${money(r.expense)}</td>
+            <td class="${r.net >= 0 ? 'pos' : 'neg'}">${money(r.net)}</td><td>${r.renewals}</td><td>${num(r.checks)}</td><td>${r.rate}%</td></tr>`).join('')}
+          </tbody></table></div>
+        <div class="legend"><span><i style="background:#14b8a6"></i>الإجمالي = الفرعين مع بعض</span><span>معدل الحضور = الحضور ÷ إجمالي الحجوزات المنتهية</span></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">💹</span>إيراد ومصروفات ٦ شهور</h3>
+        <div class="chart" style="height:140px">${income6.map(x => `<div class="col">
+          <div class="vl">${num(Math.round(x.v / 1000))}k</div>
+          <div style="display:flex;gap:2px;align-items:flex-end;width:100%;height:100%;justify-content:center">
+            <div class="bx" style="height:${Math.max(3, Math.round(x.v / maxInc * 100))}%;width:44%"></div>
+            <div class="bx" style="height:${Math.max(3, Math.round(x.e / maxInc * 100))}%;width:30%;background:linear-gradient(180deg,#fca5a5,#dc2626)"></div>
+          </div>
+          <div class="lb">${MONTHS[+x.m.slice(5) - 1].slice(0, 4)}</div></div>`).join('')}</div>
+        <div class="legend"><span><i style="background:#0f766e"></i>إيراد</span><span><i style="background:#dc2626"></i>مصروفات</span></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🔥</span>أشهر الحصص</h3>
+        <div class="hbars">${pop.length ? pop.map(p => `<div class="hbar">
+          <div class="t"><span>${esc(p.c.name)} · ${esc(trainerOf(p.c.trainer).name)}</span><b>${p.n} حجز</b></div>
+          <div class="bar"><i style="width:${pct(p.n, maxPop)}%"></i></div></div>`).join('') : '<div class="empty">مفيش بيانات</div>'}</div>
+      </div>
+
+      <div class="cols2">
+        <div class="card">
+          <h3><span class="ic">🔄</span>التجديدات والاشتراكات الجديدة</h3>
+          <div class="kv"><span>تجديدات</span><b>${rows[0].renewals}</b></div>
+          <div class="kv"><span>اشتراكات جديدة</span><b>${rows[0].newSubs}</b></div>
+          <div class="kv"><span>متوسط قيمة الدفعة</span><b>${money(monthPays.length ? rows[0].income / monthPays.length : 0)}</b></div>
+          <div class="kv"><span>إجمالي زيارات الصالة</span><b>${num(rows[0].checks)}</b></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">💳</span>التحصيل حسب طريقة الدفع</h3>
+          ${Object.keys(methods).length ? Object.entries(methods).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><b>${money(v)} · ${pct(v, rows[0].income)}%</b></div>`).join('') : '<div class="empty">مفيش بيانات</div>'}
+        </div>
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+/* ---------------- المصروفات ---------------- */
+function vExpenses() {
+  const T = todayISO(), br = App.branchFilter;
+  const months = [];
+  for (let i = 5; i >= 0; i--) months.push(monthKey(addMonths(T, -i)));
+  const mk = App.expMonth && months.includes(App.expMonth) ? App.expMonth : monthKey(T);
+  const rows = DB.expenses.filter(e => brMatch(e, br) && e.date.slice(0, 7) === mk).sort((a, b) => b.date.localeCompare(a.date));
+  const total = rows.reduce((s, e) => s + e.amount, 0);
+  const byCat = {};
+  rows.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
+  const maxCat = Math.max(...Object.values(byCat), 1);
+  return shell('manager', '#/d/expenses', `
+    ${topbar('المصروفات', monthName(mk) + ' · ' + branchOf(br).name)}
+    <div class="wrap">
+      <div style="margin-top:-10px">${branchSwitch()}</div>
+      <div class="card">
+        <div class="between">
+          <select style="border:1.5px solid var(--line);border-radius:11px;padding:9px 10px;font-size:14px;font-weight:700" onchange="App.expMonth=this.value;render()">
+            ${months.slice().reverse().map(m => `<option value="${m}" ${m === mk ? 'selected' : ''}>${monthName(m)}</option>`).join('')}
+          </select>
+          <button class="btn sm" onclick="openExpense()">➕ مصروف</button>
+        </div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="k">إجمالي المصروفات</div><div class="v neg">${money(total)}</div><div class="s">${rows.length} بند</div></div>
+          <div class="kpi"><div class="k">إيراد الشهر</div><div class="v pos">${money(sumPay(p => brMatch(p, br) && p.date.slice(0, 7) === mk))}</div><div class="s">للمقارنة</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">📊</span>توزيع المصروفات</h3>
+        <div class="hbars">${Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="hbar">
+          <div class="t"><span>${esc(k)}</span><b>${money(v)} · ${pct(v, total)}%</b></div>
+          <div class="bar warn"><i style="width:${pct(v, maxCat)}%"></i></div></div>`).join('') || '<div class="empty">مفيش مصروفات الشهر ده</div>'}</div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🧾</span>بنود المصروفات</h3>
+        ${rows.length ? rows.map(e => `<div class="lrow"><div class="ic">${e.cat === 'مرتبات' ? '👥' : e.cat === 'إيجار' ? '🏠' : e.cat === 'كهرباء ومياه' ? '💡' : e.cat === 'صيانة أجهزة' ? '🔧' : e.cat === 'تسويق وإعلانات' ? '📣' : '📦'}</div>
+          <div class="grow"><div class="t">${esc(e.note || e.cat)}</div>
+          <div class="s">${fmtDS(e.date)} · ${esc(e.cat)} · ${esc(e.branch === 'all' ? 'الفرعين' : branchOf(e.branch).short)}</div></div>
+          <div class="end"><b class="neg">${money(e.amount)}</b></div></div>`).join('')
+      : '<div class="empty"><span class="e">🧾</span>مفيش بنود</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function openExpense() {
+  openSheet('➕ إضافة مصروف', `
+    <div class="grid2">
+      <div class="field"><span>البند</span><select id="exCat">${EXP_CATS.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
+      <div class="field"><span>المبلغ (ج.م)</span><input id="exAmt" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><span>الفرع</span><select id="exBranch"><option value="all">الفرعين</option>${DB.branches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div>
+      <div class="field"><span>التاريخ</span><input id="exDate" type="date" value="${todayISO()}"></div>
+    </div>
+    <div class="field"><span>ملاحظة</span><input id="exNote" placeholder="مثال: فاتورة كهرباء نوفمبر"></div>
+    <div class="btnrow"><button class="btn block" onclick="saveExpense()">حفظ المصروف</button></div>
+  `);
+}
+function saveExpense() {
+  const amt = Number($('#exAmt').value) || 0;
+  if (amt <= 0) return toast('اكتب مبلغ صحيح', 'err');
+  DB.expenses.push({
+    id: 'E' + DB.seq.exp++, date: $('#exDate').value || todayISO(), branch: $('#exBranch').value,
+    cat: $('#exCat').value, amount: amt, note: $('#exNote').value.trim() || $('#exCat').value
+  });
+  save(); closeSheet(); toast('تم تسجيل المصروف', 'ok'); render();
+}
+
+/* ---------------- المستخدمين والصلاحيات ---------------- */
+function vUsers() {
+  const perms = [
+    ['الاشتراك والحجز الخاص بيه', ['—', '—', '—', '✓']],
+    ['إضافة عضو جديد', ['✓', '✓', '—', '—']],
+    ['تجديد / إيقاف الاشتراك', ['✓', '✓', '—', '—']],
+    ['تسجيل حضور ودخول', ['✓', '✓', '✓', '—']],
+    ['تسجيل دفعة وإيصال', ['✓', '✓', '—', '—']],
+    ['قوائم حضور الحصص', ['✓', '✓', 'حصصه فقط', 'حصصه']],
+    ['لوحة التحكم والأرباح', ['✓', '—', '—', '—']],
+    ['التقارير والمقارنة بين الفروع', ['✓', '—', '—', '—']],
+    ['المصروفات', ['✓', '—', '—', '—']],
+    ['إدارة المستخدمين', ['✓', '—', '—', '—']]
+  ];
+  const roleCols = ['manager', 'reception', 'trainer', 'member'];
+  return shell('manager', '#/d/users', `
+    ${topbar('المستخدمين والصلاحيات', 'كل دور شايف اللي يخصه بس')}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <h3><span class="ic">👥</span>حسابات النظام</h3>
+        ${DB.users.map(u => `<div class="lrow">
+          <div class="avatar" style="background:#eef7f7;color:var(--p);border-color:#dbeaea">${esc(u.initials)}</div>
+          <div class="grow"><div class="t">${esc(u.name)}</div><div class="s">${esc(u.title)} · ${esc(u.phone)}</div></div>
+          <div class="end"><span class="badge ${u.role === 'manager' ? 'd' : u.role === 'reception' ? 'b' : 'n'}">${esc(ROLE_LABEL[u.role])}</span></div></div>`).join('')}
+        <div class="note">الأعضاء بيدخلوا برقم موبايلهم من الشاشة الرئيسية — من غير باسورد في النسخة التجريبية.</div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🔐</span>مصفوفة الصلاحيات</h3>
+        <div class="tblwrap"><table style="min-width:520px">
+          <thead><tr><th>الصلاحية</th>${roleCols.map(r => `<th>${esc(ROLE_LABEL[r])}</th>`).join('')}</tr></thead>
+          <tbody>${perms.map(([name, arr]) => `<tr><td>${esc(name)}</td>${arr.map(v =>
+    `<td>${v === '✓' ? '<span class="badge g">✓</span>' : v === '—' ? '<span class="mut">—</span>' : `<span class="badge b">${esc(v)}</span>`}</td>`).join('')}</tr>`).join('')}
+          </tbody></table></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🏢</span>توزيع الحسابات على الفروع</h3>
+        ${DB.branches.map(b => `<div class="kv"><span>${esc(b.name)}</span><b>${DB.users.filter(u => u.branch === b.id).length} حساب</b></div>`).join('')}
+        <div class="kv"><span>الإدارة (كل الفروع)</span><b>${DB.users.filter(u => u.branch === 'all').length} حساب</b></div>
+        <div class="note">استقبال كل فرع شايف أعضاء فرعه بس — والإدارة تقدر تبدل بين الفروع من فوق.</div>
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+/* ---------------- واجهة المدرب ---------------- */
+function myTrainerId() { return DB.session.trainer; }
+function vTrainer() {
+  const T = todayISO(), tid = myTrainerId(), t = trainerOf(tid);
+  const mine = DB.classes.filter(c => c.trainer === tid);
+  const today = mine.filter(c => c.day === parse(T).getDay()).sort((a, b) => a.time.localeCompare(b.time));
+  const week = WEEK_ORDER.flatMap(d => mine.filter(c => c.day === d)).map(c => ({ c, date: nextOcc(c.day, T) }));
+  const totalAtt = DB.bookings.filter(b => mine.some(c => c.id === b.classId) && b.status === 'attended').length;
+  const monthAtt = DB.bookings.filter(b => mine.some(c => c.id === b.classId) && b.status === 'attended' && b.date.slice(0, 7) === monthKey(T)).length;
+  return shell('trainer', '#/t', `
+    ${topbar('حصصي', esc(t.name) + ' · ' + branchOf(t.branch).name)}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="between"><div><div class="b" style="font-size:17px">أهلاً ${esc(t.name)}</div>
+          <div class="mut">${esc(t.spec)} · ${esc(branchOf(t.branch).name)}</div></div>
+          <span class="badge b">${mine.length} حصة/أسبوع</span></div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi acc"><div class="k">حصص النهاردة</div><div class="v">${today.length}</div><div class="s">${today.length ? 'أول حصة ' + fmtT(today[0].time) : 'يوم راحة'}</div></div>
+          <div class="kpi"><div class="k">حضور الشهر</div><div class="v">${num(monthAtt)}</div><div class="s">إجمالي ${num(totalAtt)}</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><h3><span class="ic">📅</span>حصص النهاردة</h3><span class="badge n">${wd(T)} ${fmtDS(T)}</span></div>
+        ${today.length ? today.map(c => {
+    const bk = bookingsFor(c.id, T), att = bk.filter(b => b.status === 'attended').length;
+    return `<div class="lrow"><div class="ic">🏋️</div>
+          <div class="grow"><div class="t">${esc(c.name)} · ${fmtT(c.time)}</div>
+          <div class="s">${esc(c.level)} · ${bk.length}/${c.cap} محجوز · ${att} حضر</div>
+          <div class="bar"><i style="width:${pct(bk.length, c.cap)}%"></i></div></div>
+          <div class="end"><button class="btn xs" onclick="openMark('${c.id}','${T}')">الحضور</button></div></div>`;
+  }).join('') : '<div class="empty"><span class="e">🛌</span>مفيش حصص النهاردة</div>'}
+      </div>
+      <div class="sec-title">🗓️ حصص الأسبوع</div>
+      <div class="${week.length > 1 ? 'cls-grid' : ''}">
+        ${week.map(({ c, date }) => {
+    const bk = bookingsFor(c.id, date);
+    return `<div class="cls"><div class="between"><div class="nm">${esc(c.name)}</div><span class="time">${fmtT(c.time)}</span></div>
+          <div class="meta">${DAYS[c.day]} ${fmtDS(date)} · ${esc(c.level)} · ${bk.length}/${c.cap}</div>
+          <div class="bar"><i style="width:${pct(bk.length, c.cap)}%"></i></div>
+          <div class="foot"><span class="tiny mut">${esc(branchOf(c.branch).short)}</span><span class="grow"></span>
+            <button class="btn xs ghost" onclick="openMark('${c.id}','${date}')">قائمة الحضور</button></div></div>`;
+  }).join('')}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+function openMark(classId, date) {
+  const c = classOf(classId);
+  const bk = bookingsFor(classId, date);
+  const rows = bk.map(b => {
+    const m = memberOf(b.memberId);
+    return `<div class="lrow"><div class="ic">${m.female ? '👩' : '👨'}</div>
+      <div class="grow"><div class="t">${esc(m.name)}</div><div class="s">${esc(planOf(m.planId).name)}</div></div>
+      <div class="end"><div class="row" style="gap:5px">
+        <button class="btn xs ${b.status === 'attended' ? '' : 'ghost'}" onclick="markAtt('${b.id}','attended','${classId}','${date}')">حضر</button>
+        <button class="btn xs ${b.status === 'no_show' ? 'red' : 'ghost'}" onclick="markAtt('${b.id}','no_show','${classId}','${date}')">غائب</button>
+      </div></div></div>`;
+  }).join('');
+  openSheet('👥 ' + esc(c.name) + ' — ' + fmtDS(date), `
+    <div class="note">${esc(trainerOf(c.trainer).name)} · ${fmtT(c.time)} · ${bk.length}/${c.cap} محجوز</div>
+    ${rows || '<div class="empty">مفيش حجوزات للحصة دي</div>'}
+    <div class="btnrow"><button class="btn ghost block" onclick="closeSheet()">إغلاق</button></div>
+  `);
+}
+function markAtt(bookingId, status, classId, date) {
+  const b = DB.bookings.find(x => x.id === bookingId);
+  if (!b) return;
+  b.status = status;
+  save(); toast(status === 'attended' ? 'تم تسجيل الحضور ✅' : 'تم تسجيل الغياب', status === 'attended' ? 'ok' : '');
+  openMark(classId, date);
+  const app = $('#app'); if (app) render();
+}
+
+function vTrainerClasses() {
+  const T = todayISO(), tid = myTrainerId();
+  const sel = App.tDay == null ? new Date().getDay() : App.tDay;
+  const list = DB.classes.filter(c => c.trainer === tid && c.day === sel);
+  const date = nextOcc(sel, T);
+  return shell('trainer', '#/t/classes', `
+    ${topbar('جدولي', 'حصص الأسبوع')}
+    <div class="wrap">
+      <div class="card" style="margin-top:-10px">
+        <div class="daynav">${WEEK_ORDER.map(d => {
+    const dt = nextOcc(d, T);
+    return `<button class="${sel === d ? 'on' : ''}" onclick="App.tDay=${d};render()"><span class="d">${fmtDS(dt).split(' ')[0]}</span>${DAYS_S[d]}</button>`;
+  }).join('')}</div>
+      </div>
+      ${list.length ? list.map(c => {
+    const bk = bookingsFor(c.id, date);
+    return `<div class="cls"><div class="between"><div class="nm">${esc(c.name)}</div><span class="time">${fmtT(c.time)}</span></div>
+        <div class="meta">${esc(branchOf(c.branch).short)} · ${esc(c.level)} · ${c.dur} دقيقة</div>
+        <div class="bar"><i style="width:${pct(bk.length, c.cap)}%"></i></div>
+        <div class="foot"><span class="tiny mut">${bk.length}/${c.cap} محجوز</span><span class="grow"></span>
+          <button class="btn xs ghost" onclick="openMark('${c.id}','${date}')">قائمة الحضور</button></div></div>`;
+  }).join('') : '<div class="card"><div class="empty"><span class="e">🛌</span>مفيش حصص في اليوم ده</div></div>'}
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+function vTrainerAtt() {
+  const T = todayISO(), tid = myTrainerId();
+  const mine = DB.classes.filter(c => c.trainer === tid);
+  const recent = DB.bookings.filter(b => mine.some(c => c.id === b.classId) && b.date <= T)
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 25);
+  const att = DB.bookings.filter(b => mine.some(c => c.id === b.classId) && b.status === 'attended').length;
+  const ns = DB.bookings.filter(b => mine.some(c => c.id === b.classId) && b.status === 'no_show').length;
+  return shell('trainer', '#/t/att', `
+    ${topbar('الحضور', 'حصصي وحضور الأعضاء')}
+    <div class="wrap">
+      <div class="kpis" style="margin-top:-10px">
+        <div class="kpi acc"><div class="k">حضور مسجل</div><div class="v">${num(att)}</div><div class="s">عبر كل حصصي</div></div>
+        <div class="kpi"><div class="k">غياب</div><div class="v">${num(ns)}</div><div class="s">معدل حضور ${att + ns ? pct(att, att + ns) : 0}%</div></div>
+      </div>
+      <div class="card">
+        <h3><span class="ic">📋</span>آخر الحصص</h3>
+        ${mine.map(c => {
+    const d = c.day === parse(T).getDay() ? T : addDays(nextOcc(c.day, T), -7);
+    const bk = bookingsFor(c.id, d);
+    return `<div class="lrow"><div class="ic">🏋️</div>
+          <div class="grow"><div class="t">${esc(c.name)} · ${DAYS[c.day]}</div>
+          <div class="s">${bk.length} محجوز · ${bk.filter(b => b.status === 'attended').length} حضر</div></div>
+          <div class="end"><button class="btn xs ghost" onclick="openMark('${c.id}','${d}')">تسجيل</button></div></div>`;
+  }).join('')}
+      </div>
+      <div class="card">
+        <h3><span class="ic">🕘</span>آخر التسجيلات</h3>
+        ${recent.length ? recent.slice(0, 12).map(b => {
+    const m = memberOf(b.memberId);
+    return `<div class="lrow"><div class="ic">${b.status === 'attended' ? '✅' : '⚠️'}</div>
+          <div class="grow"><div class="t">${esc(m.name)}</div><div class="s">${esc(classOf(b.classId).name)} · ${fmtDS(b.date)}</div></div>
+          <div class="end"><span class="badge ${b.status === 'attended' ? 'g' : b.status === 'no_show' ? 'r' : 'b'}">${b.status === 'attended' ? 'حضر' : b.status === 'no_show' ? 'غائب' : 'محجوز'}</span></div></div>`;
+  }).join('') : '<div class="empty">مفيش تسجيلات</div>'}
+      </div>
+      <div class="footer">تطوير <b>Datrix</b></div>
+    </div>`);
+}
+
+/* ---------------- الراوتر ---------------- */
+function deny(msg) {
+  return `<div class="wrap"><div class="card deny">
+    <div class="i">🔒</div>
+    <h3 style="justify-content:center;margin-top:8px">الواجهة دي مش متاحة لدورك</h3>
+    <p class="mut" style="margin-top:6px">${esc(msg || 'سجل دخول بحساب مناسب عشان تشوف الصفحة دي.')}</p>
+    <div class="btnrow" style="justify-content:center"><a class="btn" href="#/">الشاشة الرئيسية</a></div>
+  </div></div>`;
+}
+function render() {
+  const h = location.hash || '#/';
+  const app = $('#app');
+  const s = DB.session;
+  let html = '';
+  try {
+    if (h === '#/' || h === '#') html = vHome();
+    else if (h.indexOf('#/login/') === 0) html = vRoleLogin(h.split('/')[2]);
+    else if (h === '#/m/login') { html = vHome(); }
+    else if (h.indexOf('#/m') === 0) {
+      if (!s || s.role !== 'member') html = deny('ادخل برقم موبايلك من الشاشة الرئيسية عشان تشوف اشتراكك.');
+      else if (h === '#/m/book') html = memberBook();
+      else if (h === '#/m/att') html = memberAtt();
+      else if (h === '#/m/pay') html = memberPay();
+      else html = memberHome();
+    }
+    else if (h.indexOf('#/r') === 0) {
+      if (!s || s.role !== 'reception') html = deny('الواجهة دي للاستقبال بس.');
+      else if (h === '#/r/members') html = vMembers('#/r/members');
+      else if (h === '#/r/checkin') html = vCheckin();
+      else if (h === '#/r/pay') html = vPayments();
+      else if (h === '#/r/classes') html = vReceptionClasses();
+      else html = vReception();
+    }
+    else if (h.indexOf('#/d') === 0) {
+      if (!s || s.role !== 'manager') html = deny('لوحة التحكم للإدارة بس.');
+      else if (h === '#/d/members') html = vMembers('#/d/members');
+      else if (h === '#/d/classes') html = vAdminClasses();
+      else if (h === '#/d/reports') html = vReports();
+      else if (h === '#/d/expenses') html = vExpenses();
+      else if (h === '#/d/users') html = vUsers();
+      else html = vDashboard();
+    }
+    else if (h.indexOf('#/t') === 0) {
+      if (!s || s.role !== 'trainer') html = deny('واجهة المدربين بس.');
+      else if (h === '#/t/classes') html = vTrainerClasses();
+      else if (h === '#/t/att') html = vTrainerAtt();
+      else html = vTrainer();
+    }
+    else if (h.indexOf('#/member/') === 0) {
+      if (!s || (s.role !== 'reception' && s.role !== 'manager')) html = deny('ملف العضو متاح للاستقبال والإدارة.');
+      else html = vMemberFile(h.split('/')[2]);
+    }
+    else html = vHome();
+  } catch (e) {
+    console.error(e);
+    html = `<div class="wrap"><div class="card"><h3>حصل خطأ في العرض</h3><p class="mut">${esc(e.message)}</p>
+      <div class="btnrow"><a class="btn" href="#/">رجوع للرئيسية</a></div></div></div>`;
+  }
+  app.innerHTML = html;
+}
+window.render = render;
+
+function boot() {
+  load();
+  // تنظيف الجلسة لو العضو اتمسح
+  if (DB.session && DB.session.role === 'member' && !memberOf(DB.session.memberId)) DB.session = null;
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+  render();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+</script>
+</body>
+</html>
