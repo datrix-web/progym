@@ -337,8 +337,8 @@ function rnd(seed) { let s = seed; return () => { s = (s * 1103515245 + 12345) &
 
 /* ---------------- بيانات ثابتة ---------------- */
 const BRANCHES = [
-  { id: 'smouha', name: 'فرع سموحة', short: 'سموحة', addr: '١٢ ش فوزي معاذ، سموحة، الإسكندرية', phone: '03 429 7718', open: 'يوميًا ٧ص – ١٢م' },
-  { id: 'agami', name: 'فرع العجمي', short: 'العجمي', addr: '٤٥ ش البيطاش الرئيسي، العجمي، الإسكندرية', phone: '03 583 2264', open: 'يوميًا ٧ص – ١٢م' }
+  { id: 'smouha', name: 'فرع سموحة', short: 'سموحة', addr: '١٢ ش فوزي معاذ، سموحة، الإسكندرية', phone: '03 429 7718', open: 'يوميًا ٧ص – ١٢م', cap: 45 },
+  { id: 'agami', name: 'فرع العجمي', short: 'العجمي', addr: '٤٥ ش البيطاش الرئيسي، العجمي، الإسكندرية', phone: '03 583 2264', open: 'يوميًا ٧ص – ١٢م', cap: 35 }
 ];
 const PLANS = [
   { id: 'm1', name: 'اشتراك شهري', months: 1, days: 30, price: 900, kind: 'time', desc: 'دخول حر + كل الحصص' },
@@ -473,9 +473,17 @@ function seed() {
       db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date, time: pad(7 + Math.floor(R() * 14)) + ':' + pad(Math.floor(R() * 60)), branch: m.branch, by: 'الاستقبال' });
     }
   }
-  const todayList = active.filter(m => m.branch === 'smouha').slice(0, 6).concat(active.filter(m => m.branch === 'agami').slice(0, 5));
-  todayList.forEach((m, i) => {
-    db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date: T, time: pad(7 + Math.floor(i * 1.1)) + ':' + pad((i * 13) % 60), branch: m.branch, by: 'الاستقبال' });
+  const now = new Date();
+  const clock = minsAgo => { const d = new Date(now.getTime() - minsAgo * 60000); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  // اللي في الجيم دلوقتي (داخلين خلال آخر ساعتين ونص ولسه ما خرجوش)
+  const inside = active.filter(m => m.branch === 'smouha').slice(0, 7).concat(active.filter(m => m.branch === 'agami').slice(0, 5));
+  inside.forEach((m, i) => {
+    db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date: T, time: clock(6 + i * 11), branch: m.branch, by: 'الاستقبال', out: null });
+  });
+  // اللي دخلوا الصبح وخرجوا
+  const outed = active.filter(m => m.branch === 'smouha').slice(7, 12).concat(active.filter(m => m.branch === 'agami').slice(5, 9));
+  outed.forEach((m, i) => {
+    db.checkins.push({ id: 'K' + db.seq.chk++, memberId: m.id, date: T, time: clock(200 + i * 25), branch: m.branch, by: 'الاستقبال', out: clock(200 + i * 25 - 75) });
   });
 
   // ---- حجوزات الحصص ----
@@ -586,6 +594,18 @@ function memberState(m) {
   return { key: 'active', label: 'نشط', cls: 'g' };
 }
 const isActive = m => m.status === 'active' && daysLeft(m) >= 0;
+const t2m = t => { const p = String(t || '00:00').split(':'); return (+p[0]) * 60 + (+p[1]); };
+function inGym(branch) {
+  const T = todayISO(), nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  return DB.checkins.filter(c => c.date === T && !c.out && (branch === 'all' || c.branch === branch))
+    .filter(c => { const d = nowM - t2m(c.time); return d >= 0 && d <= 150; }).length;
+}
+function gymMood(n, cap) {
+  const p = cap ? n / cap : 0;
+  if (p < .35) return { label: 'هادي', cls: 'g', tip: 'وقت مثالي للتمرين — المكان فاضي' };
+  if (p < .7) return { label: 'متوسط', cls: 'a', tip: 'الزحمة معقولة، في أجهزة فاضية' };
+  return { label: 'زحمة', cls: 'r', tip: 'الوقت ده بيبقى مزحوم — جرب بعد ساعتين' };
+}
 function memberPaid(m) { return DB.payments.filter(p => p.memberId === m.id).reduce((s, p) => s + p.amount, 0); }
 function memberDue(m) {
   // المتبقي على العضو في اشتراكه الحالي
@@ -838,6 +858,21 @@ function memberHome() {
           <a class="btn" href="#/m/book">احجز حصة</a>
           <a class="btn ghost" href="#/m/pay">مدفوعاتي</a>
         </div>
+      </div>
+
+      <div class="card live" style="border-color:#bfe6e1;background:linear-gradient(160deg,#f4fdfc,#ffffff)">
+        <div class="between">
+          <div><div class="b" style="font-size:15px">👥 الناس في الجيم دلوقتي</div>
+            <div class="tiny mut">${esc(branchOf(m.branch).name)} · بيتحدث لحظيًا</div></div>
+          <span class="badge ${gymMood(inGym(m.branch), branchOf(m.branch).cap).cls}">${gymMood(inGym(m.branch), branchOf(m.branch).cap).label}</span>
+        </div>
+        <div class="row" style="align-items:flex-end;gap:8px;margin-top:6px">
+          <div style="font-size:38px;font-weight:800;line-height:1;color:var(--p)">${num(inGym(m.branch))}</div>
+          <div class="mut" style="padding-bottom:5px">عضو داخل الصالة الآن من أصل ${branchOf(m.branch).cap}</div>
+        </div>
+        <div class="bar"><i style="width:${pct(inGym(m.branch), branchOf(m.branch).cap)}%"></i></div>
+        <div class="tiny mut" style="margin-top:6px">${gymMood(inGym(m.branch), branchOf(m.branch).cap).tip}</div>
+        <div class="pill-list"><span>دخول حر ليك النهاردة</span><span>آخر تحديث ${fmtT(nowTime())}</span></div>
       </div>
 
       <div class="sec-title">📌 الحصص القادمة</div>
@@ -1438,6 +1473,12 @@ function checkIn(id) {
   toast('✅ ' + m.name + ' — باقي ' + daysLeft(m) + ' يوم', 'ok');
   render();
 }
+function checkOut(id) {
+  const c = DB.checkins.find(x => x.id === id);
+  if (!c) return;
+  c.out = nowTime(); save();
+  toast('تم تسجيل خروج ' + (memberOf(c.memberId) || {}).name, 'ok'); render();
+}
 function vCheckin() {
   const u = DB.session, T = todayISO();
   const br = u.branch;
@@ -1454,8 +1495,10 @@ function vCheckin() {
         <div id="chkResult"></div>
       </div>
       <div class="kpis">
-        <div class="kpi acc"><div class="k">حضور اليوم</div><div class="v">${num(checks.length)}</div><div class="s">من ${num(act.length)} نشط</div></div>
+        <div class="kpi acc"><div class="k">داخل الجيم الآن</div><div class="v">${num(inGym(br))}</div><div class="s">من سعة ${branchOf(br === 'all' ? 'smouha' : br).cap} مكان</div></div>
+        <div class="kpi"><div class="k">حضور اليوم</div><div class="v">${num(checks.length)}</div><div class="s">${num(act.length)} عضو نشط</div></div>
         <div class="kpi"><div class="k">متوقع لسه</div><div class="v">${num(notIn.length)}</div><div class="s">عضو مسجلش</div></div>
+        <div class="kpi"><div class="k">معدل الزحمة</div><div class="v">${gymMood(inGym(br), branchOf(br === 'all' ? 'smouha' : br).cap).label}</div><div class="s">${pct(inGym(br), branchOf(br === 'all' ? 'smouha' : br).cap)}% من السعة</div></div>
       </div>
       <div class="card">
         <div class="hd"><h3><span class="ic">✅</span>اللي حضروا النهاردة</h3><span class="badge g">${checks.length}</span></div>
@@ -1463,7 +1506,8 @@ function vCheckin() {
           const m = memberOf(c.memberId);
           return `<div class="lrow"><div class="ic">✅</div>
             <div class="grow"><div class="t">${esc(m ? m.name : '—')}</div><div class="s">${fmtT(c.time)} · ${esc(planOf(m.planId).name)} · باقي ${daysLeft(m)} يوم</div></div>
-            <div class="end"><span class="badge g">حضر</span></div></div>`;
+            <div class="end">${c.out ? `<span class="badge n">خرج ${fmtT(c.out)}</span>`
+          : `<button class="btn xs ghost" onclick="checkOut('${c.id}')">تسجيل خروج</button>`}</div></div>`;
         }).join('') : '<div class="empty"><span class="e">👋</span>محدش سجل لسه</div>'}
       </div>
       <div class="card">
