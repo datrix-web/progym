@@ -2183,7 +2183,11 @@ function render() {
     if (h === '#/' || h === '#') html = vHome();
     else if (h.indexOf('#/login/') === 0) html = vRoleLogin(h.split('/')[2]);
     else if (h === '#/m/login') { html = vHome(); }
-    else if (h.indexOf('#/m') === 0) {
+    else if (h.indexOf('#/member/') === 0) {
+      if (!s || (s.role !== 'reception' && s.role !== 'manager')) html = deny('ملف العضو متاح للاستقبال والإدارة.');
+      else html = vMemberFile(h.split('/')[2]);
+    }
+    else if (h === '#/m' || h.indexOf('#/m/') === 0) {
       if (!s || s.role !== 'member') html = deny('ادخل برقم موبايلك من الشاشة الرئيسية عشان تشوف اشتراكك.');
       else if (h === '#/m/book') html = memberBook();
       else if (h === '#/m/att') html = memberAtt();
@@ -2212,10 +2216,6 @@ function render() {
       else if (h === '#/t/classes') html = vTrainerClasses();
       else if (h === '#/t/att') html = vTrainerAtt();
       else html = vTrainer();
-    }
-    else if (h.indexOf('#/member/') === 0) {
-      if (!s || (s.role !== 'reception' && s.role !== 'manager')) html = deny('ملف العضو متاح للاستقبال والإدارة.');
-      else html = vMemberFile(h.split('/')[2]);
     }
     else html = vHome();
   } catch (e) {
