@@ -40,11 +40,11 @@ button{cursor:pointer;border:0;background:none}
 .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- demo bar ---------- */
-.demobar{background:var(--dark);color:#cdeee8;font-size:12.5px;padding:7px 12px;display:flex;align-items:center;gap:8px;
+.demobar{background:var(--dark);color:#cdeee8;font-size:12px;padding:6px 10px;display:flex;align-items:center;gap:8px;
   position:sticky;top:0;z-index:60;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.07)}
 .demobar b{color:#fff;letter-spacing:.3px}
 .demobar .db-actions{margin-inline-start:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.demobar button,.demobar a{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:500}
+.demobar button,.demobar a{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:500;white-space:nowrap}
 .demobar button:hover,.demobar a:hover{background:var(--p)}
 .demobar .role-pick{background:rgba(255,255,255,.1);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;border:0;max-width:150px}
 
@@ -243,9 +243,9 @@ tfoot td{font-weight:800;background:#f8fbfb;border-top:1.5px solid var(--line)}
 .rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rolebtn{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;box-shadow:var(--sh);transition:.15s}
 .rolebtn:hover{border-color:var(--p2);transform:translateY(-1px)}
-.rolebtn .i{font-size:24px;display:block;margin-bottom:4px}
-.rolebtn .t{font-weight:800;font-size:14px}
-.rolebtn .s{font-size:11.5px;color:var(--mut);line-height:1.4;margin-top:2px}
+.rolebtn .i{font-size:24px;display:block;margin-bottom:4px;line-height:1.1}
+.rolebtn .t{display:block;font-weight:800;font-size:14px;line-height:1.5}
+.rolebtn .s{display:block;font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:3px}
 .deny{text-align:center;padding:40px 16px}
 .deny .i{font-size:40px;opacity:.5}
 @media(min-width:900px){
@@ -2217,6 +2217,10 @@ function render() {
       <div class="btnrow"><a class="btn" href="#/">رجوع للرئيسية</a></div></div></div>`;
   }
   app.innerHTML = html;
+  if (h === '#/m/login') {
+    const el = $('#memPhone');
+    if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.focus(), 250); }
+  }
 }
 window.render = render;
 
